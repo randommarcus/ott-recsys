@@ -25,4 +25,4 @@ The `ott-dev` policy is about 2,730 characters long, above the 2,048-character l
 
 - Two scripts remove everything the project created: one for AWS (`aws_teardown.py`) and one for Zilliz (`zilliz_teardown.py`). Both default to a dry run that only reports, need a typed confirmation word to delete, touch only the project's own names, and re-check afterwards.
 - A check that cannot confirm a resource is gone (for example, because of a permission error) is reported as "unverified", never as "absent".
-- After the final measurements, the teardown removed all AWS resources in both regions and all three Zilliz collections, and a final dry run confirmed nothing was left.
+- After the October measurements, the teardown removed all AWS resources in both regions and all three Zilliz collections, and a final dry run confirmed nothing was left. For the re-check on 27 November 2026, the same scripts redeployed the service from the same files.

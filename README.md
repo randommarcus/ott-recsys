@@ -2,7 +2,7 @@
 
 An MBA (Business Analytics) Semester 4 project. It builds a full movie recommendation pipeline for a streaming (OTT) service, tests it against simple baselines on held-out future data, and serves it from AWS Lambda with a hosted vector database.
 
-**Status: complete.** All modules are done, the service was deployed on AWS, measured, and then removed to stop costs.
+**Status: complete.** All modules are done. The service was deployed on AWS, measured, and removed to stop costs; on 27 November 2026 it was redeployed from the same files and re-checked.
 
 ## Start Here (10-Minute Tour)
 
@@ -38,7 +38,7 @@ On the test period, opened once after the predictions were written down (`report
 | UCB vs UCB1, likes per 1,000 new-release impressions (SIMULATION, NOT AN A/B TEST) | +237.1 [+232.2, +242.0] |
 | UCB vs Thompson sampling, same measure (SIMULATION, NOT AN A/B TEST) | +31.9 [+27.9, +35.9] |
 
-Serving, measured on the deployed function in Frankfurt (eu-central-1): warm median 91.1 ms with precomputed candidates and 121.9 ms with live vector search. Full detail in `reports/module9_latency_results.md`.
+Serving, measured on the deployed function in Frankfurt (eu-central-1): warm median 91.1 ms with precomputed candidates and 121.9 ms with live vector search. Full detail in `reports/module9_latency_results.md`. A re-check one month later (same package, same users) gave 109.0 ms and 136.1 ms, with identical demo results: see `reports/recheck_2026-11-27/README.md`.
 
 The full test output is `reports/module8_test_results.txt`.
 
@@ -121,13 +121,13 @@ The heavier modules (4 to 7) take hours on a laptop and run under a memory guard
 .venv/bin/python -m pytest -q
 ```
 
-361 tests, about 3 minutes on a laptop. No test calls AWS, Zilliz or TMDB.
+370 tests, about 3 minutes on a laptop. No test calls AWS, Zilliz or TMDB.
 
 ## Deploying (Costs Money)
 
-The serving stack was deployed, measured and then fully removed. To deploy it again, follow `reports/module9_runbook.md` (account checklist in `reports/module9_account_setup.md`). In short: permission test, load Zilliz, load DynamoDB, store the Zilliz key in SSM, deploy Lambda, smoke test, then tear down with `scripts/aws_teardown.py` and `scripts/zilliz_teardown.py`. The teardown scripts default to a dry run.
+The serving stack was deployed, measured and then fully removed. To deploy it again, follow `reports/module9_runbook.md` (or the shorter `reports/module9_demo_guide.md`) (account checklist in `reports/module9_account_setup.md`). In short: permission test, load Zilliz, load DynamoDB, store the Zilliz key in SSM, deploy Lambda, smoke test, then tear down with `scripts/aws_teardown.py` and `scripts/zilliz_teardown.py`. The teardown scripts default to a dry run.
 
-The function URL accepts only signed AWS requests. No account number, key or endpoint is stored in this repository.
+The function URL accepts only signed AWS requests. To show the service in a few seconds, `scripts/demo_live.py` prints the 20 titles for one user from the deployed function; with `--local` it runs the same request handler on the laptop, with no AWS at all. No account number, key or endpoint is stored in this repository.
 
 ## Rebuilding the Report
 

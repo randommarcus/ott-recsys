@@ -47,6 +47,8 @@ Because the system was actually deployed and measured, I can estimate its runnin
 | Zilliz vector search | none | not estimated | the free cluster was enough here; a production plan would cost extra |
 | **Total** | **about $2.90** | **about $3.40 plus Zilliz** | |
 
+With the slower ranker in the November re-check (Section 5.6), the same method gives about $3.20 per million precomputed requests.
+
 To put that in context: a platform with one million daily users who each open the home screen three times a day makes about 90 million requests a month. At these rates, serving them in precomputed mode would cost roughly $260 a month (about ₹22,000, assuming ₹85 to the US dollar purely for scale), before logging, data transfer and the offline training runs. Simply put, the serving layer is not where the money goes. Content and marketing dwarf it.
 
 The cost figures also point to two engineering priorities:

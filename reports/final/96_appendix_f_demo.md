@@ -10,3 +10,5 @@ After the latency study, a script called the deployed function for real users an
 Every section carries its label on the page itself, so a screenshot cannot lose it.
 
 ![Figure F.1 Section B of the demo page, redrawn from the saved page: the same user's top 18 under a SIMULATED tv and a SIMULATED mobile. The synthetic rule removed drama-without-comedy likes on mobile during training](figures/figF_1_demo_m3b.png)
+
+In the re-check on 27 November 2026, the same script regenerated the page against the redeployed service (`reports/recheck_2026-11-27/demo.html`). Every number in sections A to D was identical.

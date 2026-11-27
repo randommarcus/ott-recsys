@@ -84,3 +84,17 @@ On the main set, the exposure Gini coefficient (0 = every title shown equally, 1
 | M1 ranker | 0.1379 | 0.2512 |
 | M2 ranker | 0.1388 | 0.2529 |
 | M3a ranker (+ SIMULATED independent device) | 0.1389 | 0.2522 |
+
+**Table B.8** *Re-check one month later (27 November 2026): the same package, data and 200 users, measured again (milliseconds)*
+
+| | Precomputed, October | Precomputed, November | Live, October | Live, November |
+|---|---|---|---|---|
+| Server time: median [95% interval] | 91.1 [85.9, 96.4] | 109.0 [106.9, 111.1] | 121.9 [121.2, 123.6] | 136.1 [134.0, 140.8] |
+| Server time: 95th percentile | 118.5 | 128.0 | 144.2 | 166.6 |
+| Stage medians: DynamoDB read / search / inputs / ranker | 3.2 / 0.0 / 1.8 / 77.8 | 3.7 / 0.0 / 2.5 / 90.9 | 3.2 / 34.4 / 1.6 / 76.1 | 3.7 / 35.8 / 2.4 / 88.3 |
+| Cold start: start-up / first request, medians | 583 / 1,487 | 614 / 1,499 | 561 / 1,786 | 590 / 1,777 |
+| Peak memory (MB) | 204 | 199 | 220 | 216 |
+| Errors / live fallbacks | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+
+The bandit stage is left out of this table: about half of the 200 users have new releases to choose from (98 of 200), which costs one DynamoDB read, and the median of a split that close to half can land on either side. The raw results are in `reports/recheck_2026-11-27/`.
+

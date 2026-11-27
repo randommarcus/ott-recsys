@@ -21,7 +21,7 @@ The data was MovieLens 25M (a 20,000-user sample, 3.1 million ratings) with TMDB
 - **Tuning the bandit mattered more than the algorithm.** In the simulation, UCB with a tuned constant captured 94% of the possible gain, beating the textbook UCB1 by 42% and Thompson sampling by 4%.
 - **The content lane is the only path for brand-new titles.** Rating-based models scored zero on them.
 
-The deployed service answered warm requests in 91 ms (precomputed) and 122 ms (live) of server time, with zero errors in 400 timed requests. Most of that time is the ranker, not the database. Cold starts take about 2 seconds. Live vector search returned about 92% of the exact candidates and 93% of the same top-18 titles. Serving would cost roughly $3 per million requests at published AWS prices.
+The deployed service answered warm requests in 91 ms (precomputed) and 122 ms (live) of server time, with zero errors in 400 timed requests. Most of that time is the ranker, not the database. Cold starts take about 2 seconds. Live vector search returned about 92% of the exact candidates and 93% of the same top-18 titles. Serving would cost roughly $3 per million requests at published AWS prices. A re-check one month later, with the same package redeployed, gave identical demo results and slower but steady times (91 ms became 109 ms, and 122 ms became 136 ms).
 
 **What I recommend.** For an Indian OTT platform:
 

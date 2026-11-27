@@ -1,6 +1,6 @@
 # Appendix A. Reproducibility
 
-Every number in this report comes from a committed script and a saved result file in the project repository ([repository link]). The project history holds more than 80 commits, and about 360 automated tests cover the code.
+Every number in this report comes from a committed script and a saved result file in the project repository (https://github.com/randommarcus/ott-recsys). The project history holds more than 90 commits, and 370 automated tests cover the code.
 
 ## A.1 Environment
 

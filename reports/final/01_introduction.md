@@ -33,7 +33,7 @@ The project brief asked for a hyper-personalized OTT recommendation engine with 
 | Candidate generation with a two-tower model and Sentence-BERT embeddings in Milvus | ID-only two-tower model in TensorFlow for the main candidates, plus a 30-title new-release lane from Sentence-BERT descriptions; both sets of vectors loaded into Zilliz Cloud (hosted Milvus) | 4.3, 5.2, 5.6 |
 | Ranking with NCF and an XGBoost ranker using context (device, hour, session length) | NCF in TensorFlow used as an input to an XGBoost ranker with 37 inputs; a ladder of models that adds hour, day and session; device tested with SIMULATED values | 4.4, 5.3, 5.4 |
 | A UCB multi-armed bandit for new releases | UCB with a tuned constant filling 2 of 20 slots; compared with five other strategies in a simulation | 4.5, 5.5 |
-| Serving on AWS Lambda and DynamoDB | A numpy-only Lambda function in Frankfurt with DynamoDB, plus live vector search in Zilliz; deployed, measured and torn down | 4.6, 5.6 |
+| Serving on AWS Lambda and DynamoDB | A numpy-only Lambda function in Frankfurt with DynamoDB, plus live vector search in Zilliz; deployed, measured, torn down, and re-checked a month later | 4.6, 5.6 |
 
 The brief also set some ground rules that shaped the work: TensorFlow for the neural models, data split by time and never at random, every model compared with simple baselines, and simulated parts clearly labeled.
 

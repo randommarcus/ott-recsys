@@ -12,7 +12,7 @@
 
 **RQ5. Can a content lane surface titles the other methods cannot see?** Yes. On movies with no ratings in training, every collaborative method scored exactly zero, while the content model found some of them. A 30-title content lane appended to the candidate list found about 10% of users' likes on brand-new titles without hurting the rest of the list.
 
-**RQ6. Can it run cheaply and fast on serverless infrastructure?** Yes, with one bottleneck. The deployed system answered warm requests in 91 ms (precomputed) and 122 ms (live) of server time, with zero errors across 400 timed requests, at an estimated $2.90 to $3.40 per million requests. The ranker takes most of that time, and cold starts take about 2 seconds.
+**RQ6. Can it run cheaply and fast on serverless infrastructure?** Yes, with one bottleneck. The deployed system answered warm requests in 91 ms (precomputed) and 122 ms (live) of server time, with zero errors across 400 timed requests, at an estimated $2.90 to $3.40 per million requests. A re-check a month later gave 109 ms and 136 ms, with identical demo results. The ranker takes most of that time, and cold starts take about 2 seconds.
 
 ## 8.2 What I Take Away
 
