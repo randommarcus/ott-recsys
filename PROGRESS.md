@@ -285,6 +285,11 @@ Sources: `reports/final/` (Markdown chapters, front matter, Appendices A to H, f
 - Full history scanned before making the repository public: no keys, endpoints or account numbers in any commit (only the fake ones inside tests).
 - README "Start here" tour for reviewers; `reports/README.md` index of every report file; reference checks renamed to `REFERENCE_CHECKS.md` with neutral wording.
 
+## 2026-11-27 — Demo options for the presentation
+- `scripts/demo_live.py`: asks for one user and prints the 20 titles with the service's labels. Runs against the deployed Lambda (profile ott-dev) or with `--local` (the same request handler on the laptop, in-memory store, exact search; no AWS or Zilliz). Options: `--compare` (mid-session against a 3-day break), `--model M3b --device ...` (SIMULATED device), `--mode live`, `--save FILE`. Requests never change the bandit counts. Errors print a fixed reason or the exception type only.
+- `reports/module9_demo_guide.md`: four ways to demo (saved page, local engine, redeployed cloud service with full steps and teardown, recorded backup).
+- 8 new tests (`tests/test_demo_live.py`); the secrets scan also covers the new script. 370 tests pass. The local `--compare` for user 137379 gives the same "2 of 18 titles differ" as the saved demo page.
+
 ## Status
 - **The project is complete.** All modules (0 to 9) are done, the serving stack was deployed, measured and fully torn down, and the final report is written.
 - The test set is spent: no more test runs. Any further experiment (for example a larger user sample) is a new study, reported next to these results, never in place of them.
