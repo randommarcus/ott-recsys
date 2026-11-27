@@ -59,9 +59,10 @@ class LocalClient:
 
 
 def ask(client, body):
-    status, payload, _ = client.call("POST", "/recommend", {"seed": 1, "record_impressions": False, **body})
+    status, payload, secs = client.call("POST", "/recommend", {"seed": 1, "record_impressions": False, **body})
     if status != 200:
         raise DemoError(f"http-{status}")
+    payload["_round_trip_ms"] = secs * 1000  # what the caller waited for, network and start-up included
     return payload
 
 
@@ -77,6 +78,7 @@ def render(resp, title, other_ids=None) -> list:
     out += [LINE,
             f"Server time {t['server_total']:.1f} ms (user read {t['user_read']:.1f}, search {t['search']:.1f}, features {t['features']:.1f}, "
             f"ranker {t['ranker']:.1f}, bandit {t['bandit']:.1f})",
+            f"Round trip from this machine: {resp.get('_round_trip_ms', float('nan')):.0f} ms (includes the network and, after a cold start, the start-up)",
             f"Cold start: {'yes' if d['cold_start'] else 'no'} | candidates in: {d['candidates_in']} | live fallback: {d['fallback'] or 'none'}",
             "Labels:"] + [f" - {label}" for label in resp["labels"]]
     return out

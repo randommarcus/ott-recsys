@@ -33,6 +33,10 @@ This is a re-check reported next to the original numbers, not in place of them.
 
 **Cost.** Using the report's method (Table 6.1) with today's slower median, the Lambda part rises from about $1.87 to about $2.20 per million precomputed requests, so the total becomes about **$3.20 per million** (October: about $2.90). Same US East prices; an estimate, not a bill.
 
+**Same-day repeat.** A shorter repeat later the same day (100 users, no cold starts; `latency_quick_100users.json`) gave 104.6 ms [101.6, 112.9] precomputed and 138.7 ms [136.3, 140.9] live, with the ranker at 89.9 and 93.5 ms and again 0 errors and 0 fallbacks. The slowdown is steady within this deployment, not a passing blip.
+
+**Idle test.** `scripts/demo_live.py` shortly after the repeat: warm (`Cold start: no`, 124 ms server time). The same command after 60 minutes with no requests: `Cold start: yes`. AWS had shut the idle function down, so the first request again waited for start-up and model loading (about 2 seconds in the cold-start measurements; the printed 198.5 ms server time covers the request only). AWS does not publish how long an idle function is kept. For a live demo: warm the service up shortly before (within about 10 minutes), and expect a cold start after a long pause.
+
 ## Demo: identical to October
 
 | Demo page result | 27 October | 27 November |
@@ -46,6 +50,7 @@ This is a re-check reported next to the original numbers, not in place of them.
 
 ## Files
 - `latency_results.json`: the full speed study (same format as `../module9_latency_results.json`).
+- `latency_quick_100users.json`: the same-day repeat (100 users, no cold starts).
 - `demo.html`, `demo.json`: the regenerated demo page and its summary.
 - `demo_live_user63.txt`, `demo_live_compare.txt`, `demo_live_m3b_mobile.txt`, `demo_live_live.txt`: the demo script's printouts.
 

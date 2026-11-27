@@ -45,6 +45,7 @@ def test_single_request_prints_twenty_rows_labels_and_new_release_marks():
     assert code == 0
     assert text.count("ranker  ") + text.count("ranker\n") >= 18 and text.count("NEW RELEASE (UCB), shown 3 times before") == 2
     assert "SIMULATED" in text and "Server time 80.0 ms" in text and "Cold start: no" in text
+    assert "Round trip from this machine: 100 ms" in text  # the fake client reports 0.1 s
     post = [c for c in client.calls if c[0] == "POST"][0][2]
     assert post["record_impressions"] is False and post["seed"] == 1  # a demo never changes the stored counts, and a rerun repeats
 

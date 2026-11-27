@@ -1,0 +1,180 @@
+{
+ "region": "eu-central-1",
+ "users": 100,
+ "connect_ms": {
+  "n": 20,
+  "p50": 475.57982499984064,
+  "p50_ci": [
+   470.90937050006687,
+   477.0558734999213
+  ],
+  "p95": 498.639396499766,
+  "p95_ci": [
+   480.4920540000239,
+   526.0703710000598
+  ],
+  "p99": 520.5841761000011,
+  "max": 526.0703710000598
+ },
+ "cold": [],
+ "warm": {
+  "precomputed": {
+   "server_ms": {
+    "n": 100,
+    "p50": 104.62049999999999,
+    "p50_ci": [
+     101.60205,
+     112.88042499999999
+    ],
+    "p95": 127.911,
+    "p95_ci": [
+     123.13714999999999,
+     131.01775
+    ],
+    "p99": 132.86218000000002,
+    "max": 137.236
+   },
+   "client_ms": {
+    "n": 100,
+    "p50": 354.1574639998544,
+    "p50_ci": [
+     342.27460800047993,
+     357.6115880000543
+    ],
+    "p95": 374.5056569496228,
+    "p95_ci": [
+     367.8282413099396,
+     381.6937286500888
+    ],
+    "p99": 382.444839399914,
+    "max": 432.73618599960173
+   },
+   "errors": 0,
+   "fallbacks": 0,
+   "stage_median_ms": {
+    "user_read": 4.2295,
+    "search": 0.001,
+    "features": 2.451,
+    "ranker": 89.922,
+    "bandit": 4.305
+   }
+  },
+  "live": {
+   "server_ms": {
+    "n": 100,
+    "p50": 138.69150000000002,
+    "p50_ci": [
+     136.283,
+     140.909
+    ],
+    "p95": 160.06359999999998,
+    "p95_ci": [
+     157.67535,
+     165.16319999999996
+    ],
+    "p99": 180.5890100000001,
+    "max": 200.687
+   },
+   "client_ms": {
+    "n": 100,
+    "p50": 379.55971700012014,
+    "p50_ci": [
+     378.13747712496024,
+     381.2311864999174
+    ],
+    "p95": 419.88696605003497,
+    "p95_ci": [
+     401.188405400444,
+     578.0925777993153
+    ],
+    "p99": 851.6071233600634,
+    "max": 877.4042820004979
+   },
+   "errors": 0,
+   "fallbacks": 0,
+   "stage_median_ms": {
+    "user_read": 4.302,
+    "search": 31.491999999999997,
+    "features": 2.3855,
+    "ranker": 93.49000000000001,
+    "bandit": 4.362
+   }
+  }
+ },
+ "headline": {
+  "warm_precomputed_server_p50": 104.62049999999999,
+  "warm_live_server_p50": 138.69150000000002,
+  "warm_live_minus_precomputed_p50": 34.071000000000026,
+  "warm_precomputed_client_p50": 354.1574639998544,
+  "cold_init_p50": null,
+  "max_memory_mb": null,
+  "connect_p50": 475.57982499984064,
+  "live_fallbacks": 0
+ },
+ "vs_predictions": [
+  {
+   "id": "L1",
+   "what": "warm server, precomputed, median (ms)",
+   "low": 8,
+   "high": 30,
+   "measured": 104.62049999999999,
+   "verdict": "MISS"
+  },
+  {
+   "id": "L2",
+   "what": "warm server, live, median (ms)",
+   "low": 25,
+   "high": 150,
+   "measured": 138.69150000000002,
+   "verdict": "inside"
+  },
+  {
+   "id": "L3",
+   "what": "live minus precomputed, medians (ms)",
+   "low": 15,
+   "high": 130,
+   "measured": 34.071000000000026,
+   "verdict": "inside"
+  },
+  {
+   "id": "L4",
+   "what": "laptop end-to-end, precomputed, median (ms)",
+   "low": 150,
+   "high": 500,
+   "measured": 354.1574639998544,
+   "verdict": "inside"
+  },
+  {
+   "id": "L5",
+   "what": "cold start Init Duration, median (ms)",
+   "low": 800,
+   "high": 3000,
+   "measured": null,
+   "verdict": "not measured"
+  },
+  {
+   "id": "L6",
+   "what": "max memory used (MB)",
+   "low": 150,
+   "high": 450,
+   "measured": null,
+   "verdict": "not measured"
+  },
+  {
+   "id": "L7",
+   "what": "laptop TCP+TLS connect, median (ms)",
+   "low": 100,
+   "high": 400,
+   "measured": 475.57982499984064,
+   "verdict": "MISS"
+  },
+  {
+   "id": "L8",
+   "what": "live fallbacks during the warm run",
+   "low": 0,
+   "high": 0,
+   "measured": 0,
+   "verdict": "inside"
+  }
+ ]
+}
