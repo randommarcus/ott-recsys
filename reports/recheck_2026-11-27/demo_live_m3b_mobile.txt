@@ -1,0 +1,32 @@
+Service: the deployed AWS Lambda | ok | models M2, M3b | 33392 movies | live search configured: yes
+
+User 137379 | model M3b | mode precomputed | 10 min after their last activity
+------------------------------------------------------------------------------
+ #  Title                                                     Source
+ 1  Kill Bill: Vol. 1 (2003)                                  ranker
+ 2  Total Recall (1990)                                       ranker
+ 3  Rock, The (1996)                                          ranker
+ 4  Shawshank Redemption, The (1994)                          ranker
+ 5  Bourne Supremacy, The (2004)                              ranker
+ 6  Déjà Vu (Deja Vu) (2006)                                  ranker
+ 7  Fight Club (1999)                                         ranker
+ 8  Jurassic Park (1993)                                      ranker
+ 9  Fargo (1996)                                              ranker
+10  The Devil's Advocate (1997)                               ranker
+11  Vanilla Sky (2001)                                        ranker
+12  Cloverfield (2008)                                        ranker
+13  Lucky Number Slevin (2006)                                ranker
+14  Kill Bill: Vol. 2 (2004)                                  ranker
+15  Terminal, The (2004)                                      ranker
+16  Apocalypto (2006)                                         ranker
+17  Catch Me If You Can (2002)                                ranker
+18  Casino Royale (2006)                                      ranker
+19  American Beauty (1999)                                    ranker
+20  American History X (1998)                                 ranker
+------------------------------------------------------------------------------
+Server time 24.2 ms (user read 4.1, search 0.0, features 2.7, ranker 17.2, bandit 0.1)
+Cold start: no | candidates in: 230 | live fallback: none
+Labels:
+ - Request clock is SIMULATED: the user's last recorded activity plus a chosen gap (MovieLens data ends in 2019).
+ - Device is SIMULATED: MovieLens has no device information.
+ - Synthetic device effect, pipeline demonstration, not a finding

@@ -50,6 +50,7 @@ Every number in the final report comes from one of these files. Each was written
 | | `module9_latency_results.md` / `.json` | Measured speed of the deployed service |
 | | `module9_demo.html` / `.json` | The demo page and its numbers |
 | | `module9_demo_guide.md` | Four ways to demo the project (saved page, local engine, redeployed cloud service, recorded backup), with full steps |
+| | `recheck_2026-11-27/` | Re-check one month later: same package redeployed and measured again, next to the October numbers (demo identical; ranker about 17% slower) |
 | Report | `final_report_plan.md` | The plan for the final report |
 | | `final/` | Report chapters (Markdown), figures, the Word file and `REFERENCE_CHECKS.md` |
 

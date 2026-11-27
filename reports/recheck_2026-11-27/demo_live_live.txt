@@ -1,0 +1,30 @@
+Service: the deployed AWS Lambda | ok | models M2, M3b | 33392 movies | live search configured: yes
+
+User 137379 | model M2 | mode live | 10 min after their last activity
+------------------------------------------------------------------------------
+ #  Title                                                     Source
+ 1  Rock, The (1996)                                          ranker
+ 2  Kill Bill: Vol. 1 (2003)                                  ranker
+ 3  Fight Club (1999)                                         ranker
+ 4  Shawshank Redemption, The (1994)                          ranker
+ 5  Bourne Supremacy, The (2004)                              ranker
+ 6  Lucky Number Slevin (2006)                                ranker
+ 7  Kill Bill: Vol. 2 (2004)                                  ranker
+ 8  Total Recall (1990)                                       ranker
+ 9  Déjà Vu (Deja Vu) (2006)                                  ranker
+10  Donnie Darko (2001)                                       ranker
+11  Catch Me If You Can (2002)                                ranker
+12  The Devil's Advocate (1997)                               ranker
+13  American History X (1998)                                 ranker
+14  Jurassic Park (1993)                                      ranker
+15  American Beauty (1999)                                    ranker
+16  Fargo (1996)                                              ranker
+17  Green Mile, The (1999)                                    ranker
+18  K-PAX (2001)                                              ranker
+19  Beautiful Mind, A (2001)                                  ranker
+20  Predestination (2014)                                     ranker
+------------------------------------------------------------------------------
+Server time 228.3 ms (user read 4.7, search 104.1, features 2.5, ranker 116.8, bandit 0.1)
+Cold start: no | candidates in: 230 | live fallback: none
+Labels:
+ - Request clock is SIMULATED: the user's last recorded activity plus a chosen gap (MovieLens data ends in 2019).

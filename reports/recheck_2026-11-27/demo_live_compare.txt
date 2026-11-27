@@ -1,0 +1,61 @@
+Service: the deployed AWS Lambda | ok | models M2, M3b | 33392 movies | live search configured: yes
+
+User 137379: 10 minutes after their last activity (mid-session)
+------------------------------------------------------------------------------
+ #  Title                                                     Source
+ 1  Rock, The (1996)                                          ranker
+ 2  Fight Club (1999)                                         ranker
+ 3  Shawshank Redemption, The (1994)                          ranker
+ 4  Kill Bill: Vol. 1 (2003)                                  ranker
+ 5  Bourne Supremacy, The (2004)                              ranker
+ 6  Lucky Number Slevin (2006)                                ranker
+ 7  Kill Bill: Vol. 2 (2004)                                  ranker
+ 8  Déjà Vu (Deja Vu) (2006)                                  ranker
+ 9  Total Recall (1990)                                       ranker
+10  Donnie Darko (2001)                                       ranker
+11  Catch Me If You Can (2002)                                ranker
+12  The Devil's Advocate (1997)                               ranker
+13  Jurassic Park (1993)                                      ranker
+14  American History X (1998)                                 ranker  <- not in the other list
+15  Green Mile, The (1999)                                    ranker
+16  Beautiful Mind, A (2001)                                  ranker
+17  American Beauty (1999)                                    ranker  <- not in the other list
+18  Predestination (2014)                                     ranker
+19  Vanilla Sky (2001)                                        ranker
+20  Apocalypse Now (1979)                                     ranker
+------------------------------------------------------------------------------
+Server time 112.0 ms (user read 4.8, search 0.0, features 2.6, ranker 104.4, bandit 0.1)
+Cold start: no | candidates in: 230 | live fallback: none
+Labels:
+ - Request clock is SIMULATED: the user's last recorded activity plus a chosen gap (MovieLens data ends in 2019).
+
+User 137379: after a 3-day break (new session)
+------------------------------------------------------------------------------
+ #  Title                                                     Source
+ 1  Rock, The (1996)                                          ranker
+ 2  Predestination (2014)                                     ranker
+ 3  Shawshank Redemption, The (1994)                          ranker
+ 4  Fight Club (1999)                                         ranker
+ 5  Kill Bill: Vol. 1 (2003)                                  ranker
+ 6  Lucky Number Slevin (2006)                                ranker
+ 7  Fury (2014)                                               ranker  <- not in the other list
+ 8  Bourne Supremacy, The (2004)                              ranker
+ 9  Total Recall (1990)                                       ranker
+10  Kill Bill: Vol. 2 (2004)                                  ranker
+11  Donnie Darko (2001)                                       ranker
+12  Catch Me If You Can (2002)                                ranker
+13  Déjà Vu (Deja Vu) (2006)                                  ranker
+14  The Devil's Advocate (1997)                               ranker
+15  Jurassic Park (1993)                                      ranker
+16  Vanilla Sky (2001)                                        ranker  <- not in the other list
+17  Beautiful Mind, A (2001)                                  ranker
+18  Green Mile, The (1999)                                    ranker
+19  Apocalypse Now (1979)                                     ranker
+20  American History X (1998)                                 ranker
+------------------------------------------------------------------------------
+Server time 110.8 ms (user read 3.7, search 0.0, features 2.4, ranker 104.5, bandit 0.1)
+Cold start: no | candidates in: 230 | live fallback: none
+Labels:
+ - Request clock is SIMULATED: the user's last recorded activity plus a chosen gap (MovieLens data ends in 2019).
+
+2 of 18 ranked titles differ.

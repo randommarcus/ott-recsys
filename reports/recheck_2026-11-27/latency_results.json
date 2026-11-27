@@ -1,0 +1,271 @@
+{
+ "region": "eu-central-1",
+ "users": 200,
+ "connect_ms": {
+  "n": 20,
+  "p50": 475.9345390002636,
+  "p50_ci": [
+   473.633700499704,
+   484.1258769997694
+  ],
+  "p95": 499.7541262496725,
+  "p95_ci": [
+   486.5708106000511,
+   520.329934000074
+  ],
+  "p99": 516.2147724499937,
+  "max": 520.329934000074
+ },
+ "cold": [
+  {
+   "mode": "precomputed",
+   "status": 200,
+   "init_ms": 574.4,
+   "duration_ms": 1462.1,
+   "max_memory_mb": 199.0,
+   "server_ms": 154.924,
+   "fallback": false
+  },
+  {
+   "mode": "live",
+   "status": 200,
+   "init_ms": 590.11,
+   "duration_ms": 1777.45,
+   "max_memory_mb": 215.0,
+   "server_ms": 473.915,
+   "fallback": false
+  },
+  {
+   "mode": "precomputed",
+   "status": 200,
+   "init_ms": 606.23,
+   "duration_ms": 1487.33,
+   "max_memory_mb": 199.0,
+   "server_ms": 189.215,
+   "fallback": false
+  },
+  {
+   "mode": "live",
+   "status": 200,
+   "init_ms": 593.39,
+   "duration_ms": 1777.92,
+   "max_memory_mb": 216.0,
+   "server_ms": 481.394,
+   "fallback": false
+  },
+  {
+   "mode": "precomputed",
+   "status": 200,
+   "init_ms": 677.44,
+   "duration_ms": 1579.22,
+   "max_memory_mb": 199.0,
+   "server_ms": 197.784,
+   "fallback": false
+  },
+  {
+   "mode": "live",
+   "status": 200,
+   "init_ms": 588.23,
+   "duration_ms": 1720.01,
+   "max_memory_mb": 215.0,
+   "server_ms": 435.441,
+   "fallback": false
+  },
+  {
+   "mode": "precomputed",
+   "status": 200,
+   "init_ms": 615.93,
+   "duration_ms": 1498.5,
+   "max_memory_mb": 199.0,
+   "server_ms": 195.978,
+   "fallback": false
+  },
+  {
+   "mode": "live",
+   "status": 200,
+   "init_ms": 588.88,
+   "duration_ms": 1801.37,
+   "max_memory_mb": 215.0,
+   "server_ms": 474.856,
+   "fallback": false
+  },
+  {
+   "mode": "precomputed",
+   "status": 200,
+   "init_ms": 614.2,
+   "duration_ms": 1519.6,
+   "max_memory_mb": 199.0,
+   "server_ms": 189.326,
+   "fallback": false
+  },
+  {
+   "mode": "live",
+   "status": 200,
+   "init_ms": 591.91,
+   "duration_ms": 1756.64,
+   "max_memory_mb": 216.0,
+   "server_ms": 454.422,
+   "fallback": false
+  }
+ ],
+ "warm": {
+  "precomputed": {
+   "server_ms": {
+    "n": 200,
+    "p50": 109.02,
+    "p50_ci": [
+     106.939,
+     111.1065
+    ],
+    "p95": 128.01325,
+    "p95_ci": [
+     127.313,
+     129.271335
+    ],
+    "p99": 130.86874999999998,
+    "max": 131.899
+   },
+   "client_ms": {
+    "n": 200,
+    "p50": 359.47740450046695,
+    "p50_ci": [
+     358.12388121231606,
+     360.87255899929005
+    ],
+    "p95": 382.59732795031596,
+    "p95_ci": [
+     378.58035891711893,
+     385.99314045994333
+    ],
+    "p99": 586.4778568404198,
+    "max": 791.0670439996466
+   },
+   "errors": 0,
+   "fallbacks": 0,
+   "stage_median_ms": {
+    "user_read": 3.6870000000000003,
+    "search": 0.001,
+    "features": 2.489,
+    "ranker": 90.8635,
+    "bandit": 3.967
+   }
+  },
+  "live": {
+   "server_ms": {
+    "n": 200,
+    "p50": 136.05849999999998,
+    "p50_ci": [
+     134.0347625,
+     140.76964999999998
+    ],
+    "p95": 166.58955,
+    "p95_ci": [
+     157.98649999999998,
+     193.715
+    ],
+    "p99": 241.72364999999928,
+    "max": 710.345
+   },
+   "client_ms": {
+    "n": 200,
+    "p50": 390.04199249984595,
+    "p50_ci": [
+     383.23265791225367,
+     395.23344000008365
+    ],
+    "p95": 427.0303765001698,
+    "p95_ci": [
+     417.3957777993109,
+     485.41774499972234
+    ],
+    "p99": 845.3716706307833,
+    "max": 960.4116009995778
+   },
+   "errors": 0,
+   "fallbacks": 0,
+   "stage_median_ms": {
+    "user_read": 3.6905,
+    "search": 35.813,
+    "features": 2.4435000000000002,
+    "ranker": 88.2945,
+    "bandit": 1.9735
+   }
+  }
+ },
+ "headline": {
+  "warm_precomputed_server_p50": 109.02,
+  "warm_live_server_p50": 136.05849999999998,
+  "warm_live_minus_precomputed_p50": 27.038499999999985,
+  "warm_precomputed_client_p50": 359.47740450046695,
+  "cold_init_p50": 592.65,
+  "max_memory_mb": 216.0,
+  "connect_p50": 475.9345390002636,
+  "live_fallbacks": 0
+ },
+ "vs_predictions": [
+  {
+   "id": "L1",
+   "what": "warm server, precomputed, median (ms)",
+   "low": 8,
+   "high": 30,
+   "measured": 109.02,
+   "verdict": "MISS"
+  },
+  {
+   "id": "L2",
+   "what": "warm server, live, median (ms)",
+   "low": 25,
+   "high": 150,
+   "measured": 136.05849999999998,
+   "verdict": "inside"
+  },
+  {
+   "id": "L3",
+   "what": "live minus precomputed, medians (ms)",
+   "low": 15,
+   "high": 130,
+   "measured": 27.038499999999985,
+   "verdict": "inside"
+  },
+  {
+   "id": "L4",
+   "what": "laptop end-to-end, precomputed, median (ms)",
+   "low": 150,
+   "high": 500,
+   "measured": 359.47740450046695,
+   "verdict": "inside"
+  },
+  {
+   "id": "L5",
+   "what": "cold start Init Duration, median (ms)",
+   "low": 800,
+   "high": 3000,
+   "measured": 592.65,
+   "verdict": "MISS"
+  },
+  {
+   "id": "L6",
+   "what": "max memory used (MB)",
+   "low": 150,
+   "high": 450,
+   "measured": 216.0,
+   "verdict": "inside"
+  },
+  {
+   "id": "L7",
+   "what": "laptop TCP+TLS connect, median (ms)",
+   "low": 100,
+   "high": 400,
+   "measured": 475.9345390002636,
+   "verdict": "MISS"
+  },
+  {
+   "id": "L8",
+   "what": "live fallbacks during the warm run",
+   "low": 0,
+   "high": 0,
+   "measured": 0,
+   "verdict": "inside"
+  }
+ ]
+}
