@@ -290,6 +290,13 @@ Sources: `reports/final/` (Markdown chapters, front matter, Appendices A to H, f
 - `reports/module9_demo_guide.md`: four ways to demo (saved page, local engine, redeployed cloud service with full steps and teardown, recorded backup).
 - 8 new tests (`tests/test_demo_live.py`); the secrets scan also covers the new script. 370 tests pass. The local `--compare` for user 137379 gives the same "2 of 18 titles differ" as the saved demo page.
 
+## 2026-11-27 — Re-check of the deployed service, one month later (run by you)
+- Redeployed from the same files (package and user-record checksums verified first): DynamoDB 20,000 records, Zilliz 3 collections, SSM parameter, Lambda with an IAM-only Function URL. Smoke test 4 x 200. Reserved concurrency refused again (harmless).
+- Speed study, same 200 users and the same committed predictions: server medians 109.0 ms precomputed and 136.1 ms live (October 91.1 and 121.9); 0 errors, 0 fallbacks; the same 5 of 8 predictions inside. Almost all of the change is the ranker (90.9 against 77.8 ms): CPU-bound work at a fractional core varies between deployments. Cold starts and memory unchanged.
+- Demo page regenerated: every number in sections A to D identical. `scripts/demo_live.py` worked against the cloud (new releases for user 63; "2 of 18 differ" for user 137379; live mode without fallback).
+- Results in `reports/recheck_2026-11-27/` (with a comparison README), reported beside the October numbers, not in place of them. Final report updated (Section 5.6, Table B.8, summary, cost note about $3.20, Appendix A repository link, 370 tests); README updated. Local documents (LLD, synopsis, guide, deck, script) updated too.
+- The service stays up for the presentation; tear it down afterwards (`aws_teardown.py --confirm DELETE-OTT`, `zilliz_teardown.py --confirm DROP-ZILLIZ`).
+
 ## Status
 - **The project is complete.** All modules (0 to 9) are done, the serving stack was deployed, measured and fully torn down, and the final report is written.
 - The test set is spent: no more test runs. Any further experiment (for example a larger user sample) is a new study, reported next to these results, never in place of them.
