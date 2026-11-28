@@ -1,0 +1,119 @@
+{
+ "note": "Real MovieLens users from the 20,000-user sample (train and validation likes only). Labels are the two genres each user likes most above average.",
+ "profiles": [
+  {
+   "user_id": 63,
+   "label": "Children and Animation",
+   "top_genres": [
+    "Children",
+    "Animation"
+   ],
+   "n_likes": 20,
+   "recent_likes": [
+    177765,
+    69406,
+    87869,
+    4700,
+    7444,
+    88163,
+    6155,
+    96821
+   ]
+  },
+  {
+   "user_id": 140080,
+   "label": "Action and Sci-Fi",
+   "top_genres": [
+    "Action",
+    "Sci-Fi"
+   ],
+   "n_likes": 62,
+   "recent_likes": [
+    94777,
+    110,
+    102125,
+    110102,
+    87232,
+    8665,
+    2571,
+    5418
+   ]
+  },
+  {
+   "user_id": 152028,
+   "label": "Horror and Thriller",
+   "top_genres": [
+    "Horror",
+    "Thriller"
+   ],
+   "n_likes": 44,
+   "recent_likes": [
+    100810,
+    105731,
+    179085,
+    81417,
+    1327,
+    74685,
+    183869,
+    70159
+   ]
+  },
+  {
+   "user_id": 144827,
+   "label": "Documentary and Drama",
+   "top_genres": [
+    "Documentary",
+    "Drama"
+   ],
+   "n_likes": 84,
+   "recent_likes": [
+    1784,
+    4017,
+    2289,
+    1884,
+    2859,
+    1289,
+    3507,
+    1136
+   ]
+  },
+  {
+   "user_id": 135867,
+   "label": "Crime and Mystery",
+   "top_genres": [
+    "Crime",
+    "Mystery"
+   ],
+   "n_likes": 141,
+   "recent_likes": [
+    4034,
+    1407,
+    2054,
+    4022,
+    474,
+    1259,
+    4963,
+    1610
+   ]
+  },
+  {
+   "user_id": 152499,
+   "label": "Musical and Fantasy",
+   "top_genres": [
+    "Musical",
+    "Fantasy"
+   ],
+   "n_likes": 67,
+   "recent_likes": [
+    51662,
+    64034,
+    3147,
+    5816,
+    81834,
+    40815,
+    69844,
+    54001
+   ]
+  }
+ ]
+}

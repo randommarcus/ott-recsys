@@ -3,9 +3,10 @@
     /home/sudu/ott-recsys/.venv/bin/python webapp/pick_profiles.py
 
 A profile is a real MovieLens user from the 20,000-user sample, labelled by the genres they like noticeably more than average. Rules:
-  * the user has a two-tower vector and a content profile (so every row of the home screen can be filled) and at least 40 likes;
+  * the user has a two-tower vector and a content profile (so every row of the home screen can be filled) and at least 40 likes
+    (user 63, the demo_live.py user, needs only 10);
   * their list at the default clock (10 minutes after their last activity) has the two UCB new-release slots, so the bandit row shows;
-  * the six profiles lean towards six different genres.
+  * the six profiles lean towards six different genres (IMAX is a screen format, so it is never a label).
 Likes come from the TRAIN and VALIDATION periods only; the test portion is never read."""
 import json
 import sys
@@ -23,6 +24,7 @@ CFG = Config(dataset_name="ml-25m", sample_users=20000, sample_seed=42)
 OUT = Path(__file__).resolve().parent / "profiles.json"
 FIRST = 63  # the user from scripts/demo_live.py (romantic comedies, two new-release slots)
 TARGETS = ["Action", "Animation", "Horror", "Sci-Fi", "Documentary", "Crime", "Musical", "War"]
+NOT_TASTES = ["IMAX"]
 N_PROFILES = 6
 
 
@@ -46,6 +48,7 @@ def main() -> int:
 
     ok = a["has_ttvec"] & a["has_prof"]
     pool = [int(u) for u in a["user_id"][ok] if len(by_user.get(int(u), ())) >= 40]
+    first_ok = bool(ok[list(a["user_id"]).index(FIRST)]) and len(by_user.get(FIRST, ())) >= 10
     store = MemoryStore()
     index = {int(u): i for i, u in enumerate(a["user_id"])}
 
@@ -61,10 +64,11 @@ def main() -> int:
         return s == 200 and sum(x["source"].startswith("bandit") for x in r["items"]) == 2
 
     def label(u):
-        top = np.argsort(-lift(u))[:2]
-        return [b.genre_names[i] for i in top]
+        lf = lift(u).copy()
+        lf[[b.genre_names.index(g) for g in NOT_TASTES]] = -1  # a screen format, not a taste
+        return [b.genre_names[i] for i in np.argsort(-lf)[:2]]
 
-    chosen = [FIRST] if FIRST in pool and has_two_new_releases(FIRST) else []
+    chosen = [FIRST] if first_ok and has_two_new_releases(FIRST) else []
     used = set(label(chosen[0])) if chosen else set()
     rng = np.random.default_rng(0)
     sample = [int(x) for x in rng.choice(pool, size=min(1500, len(pool)), replace=False)]
@@ -76,7 +80,7 @@ def main() -> int:
             continue
         gi = b.genre_names.index(genre)
         for u in sorted(sample, key=lambda u: -lifts[u][gi]):
-            if u in chosen or lifts[u][gi] < 1.5:
+            if u in chosen or lifts[u][gi] < 1.5 or label(u)[0] != genre or label(u)[1] in used:
                 continue
             if has_two_new_releases(u):
                 chosen.append(u)
