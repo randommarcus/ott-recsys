@@ -2,7 +2,7 @@
 
 A local web app that shows the recommendation engine at work, the way a streaming platform's home screen would. Every list comes live from the **same request-handling code that ran in AWS Lambda**, with the same models, the same 20,000 user records and the same data, running on this laptop. No cloud, no keys, no cost.
 
-**Status:** checkpoint W1 (the server and its data endpoints, with tests). The page itself comes in W2, posters in W3.
+**Status:** checkpoint W2 (server and page, with tests). Cards are designed title cards until the posters arrive in W3.
 
 ## Run it
 
@@ -11,6 +11,14 @@ A local web app that shows the recommendation engine at work, the way a streamin
 ```
 
 Then open http://127.0.0.1:8000. The server listens on this machine only (127.0.0.1), so nobody else on the network can reach it. Stop it with Ctrl+C.
+
+## Using the page
+
+1. **Who's watching?** Pick one of six profiles.
+2. **Home screen:** the #1 pick as a hero banner, then the four rows below. Use the arrows (or scroll) to move along a row.
+3. **Context controls (top right):** *When* switches between mid-session and a 3-day break; *Model* switches to the M3b device demo, which shows a SIMULATED device selector.
+4. **New releases:** *Like* or *Pass* records SIMULATED feedback; the bandit updates and picks again. *Reset bandit* starts the counts from zero.
+5. **Any card:** opens the details and "Why this title?", with all the clues the ranker saw.
 
 ## What the home screen shows
 

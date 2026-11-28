@@ -19,6 +19,8 @@ function el(tag, attrs = {}, ...children) {
   return n;
 }
 
+function fill(node, ...kids) { node.replaceChildren(...kids.flat().filter((k) => k !== null && k !== undefined && k !== false)); return node; }
+
 async function api(path, body) {
   const opts = body === undefined ? {} : { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) };
   $("loading").classList.remove("hidden");
@@ -42,16 +44,17 @@ function toast(msg) {
 }
 
 // Colours: a hue per leading genre, varied a little per movie, so title cards look designed rather than random.
-const GENRE_HUE = { Action: 8, Adventure: 28, Animation: 190, Children: 160, Comedy: 45, Crime: 220, Documentary: 140, Drama: 265, Fantasy: 290,
-  "Film-Noir": 230, Horror: 350, Musical: 320, Mystery: 245, Romance: 335, "Sci-Fi": 200, Thriller: 0, War: 95, Western: 35, IMAX: 210 };
+const GENRE_HUE = { Action: 4, Adventure: 22, Animation: 192, Children: 168, Comedy: 18, Crime: 222, Documentary: 150, Drama: 262, Fantasy: 288,
+  "Film-Noir": 232, Horror: 352, Musical: 318, Mystery: 248, Romance: 338, "Sci-Fi": 205, Thriller: 0, War: 120, Western: 30, IMAX: 210 };
 function hueFor(movie) {
   const g = (movie.genres || [])[0];
   const base = g in GENRE_HUE ? GENRE_HUE[g] : (movie.movie_id * 47) % 360;
-  return (base + ((movie.movie_id * 13) % 24) - 12 + 360) % 360;
+  return (base + ((movie.movie_id * 37) % 70) - 35 + 360) % 360;
 }
 function gradient(movie) {
   const h = hueFor(movie);
-  return `linear-gradient(160deg, hsl(${h} 55% 42%) 0%, hsl(${(h + 30) % 360} 45% 22%) 60%, hsl(${(h + 50) % 360} 35% 12%) 100%)`;
+  const h2 = (h + 40) % 360;
+  return `radial-gradient(120% 80% at 20% 0%, hsl(${h} 70% 55% / 0.95) 0%, transparent 60%), linear-gradient(165deg, hsl(${h} 60% 38%) 0%, hsl(${h2} 55% 20%) 65%, hsl(${h2} 45% 10%) 100%)`;
 }
 const PROFILE_COLOURS = ["#e8a33d", "#00a4bd", "#e5484d", "#3fb68b", "#8b5cf6", "#ec4899"];
 
@@ -108,11 +111,12 @@ function query(extra = {}) {
   return q.toString();
 }
 
-async function loadHome(record) {
+async function loadHome(record, keepScroll = false) {
   try {
+    const y = window.scrollY;
     state.home = await api(`/api/home?${query({ record: record ? 1 : 0 })}`);
     renderHome();
-    window.scrollTo({ top: 0 });
+    window.scrollTo({ top: keepScroll ? y : 0 });
   } catch (e) {
     toast(`Could not load the home screen: ${e.message}`);
   }
@@ -123,7 +127,7 @@ function renderLabels(h) {
   box.replaceChildren();
   for (const label of h.labels) box.append(el("span", { class: "chip sim", text: label }));
   const c = h.clock;
-  box.append(el("span", { class: "chip", text: `Simulated request time: ${c.hour_utc}:00 UTC, ${c.in_session ? "mid-session" : "new session"}` }));
+  box.append(el("span", { class: "chip", text: `Simulated request time: ${String(Math.round(c.hour_utc)).padStart(2, "0")}:00 UTC, ${c.in_session ? "mid-session" : "new session"}` }));
 }
 
 function renderHero(h) {
@@ -148,7 +152,7 @@ function card(movie, row) {
   const extras = [];
   let sub = meta(movie);
   if (row.id === "top_picks") {
-    extras.push(el("div", { class: "rank", text: String(movie.position) }));
+    extras.push(el("div", { class: "badge rankbadge", text: `#${movie.position}` }));
   } else if (row.id === "new_releases") {
     extras.push(el("div", { class: "badge new", text: movie.chosen_for_slot ? `NEW · slot ${movie.chosen_for_slot}` : "NEW" }));
     sub = `shown ${movie.impressions} · simulated likes ${movie.simulated_likes}`;
@@ -164,7 +168,7 @@ function card(movie, row) {
   if (row.id === "new_releases") {
     wrap.append(el("div", { class: "fb" },
       el("button", { class: "like", type: "button", title: "SIMULATED like", onclick: () => feedback(movie, 1) }, "👍 Like"),
-      el("button", { class: "dislike", type: "button", title: "SIMULATED dislike", onclick: () => feedback(movie, 0) }, "👎 Not for me")));
+      el("button", { class: "dislike", type: "button", title: "SIMULATED dislike", onclick: () => feedback(movie, 0) }, "👎 Pass")));
   }
   return wrap;
 }
@@ -190,11 +194,21 @@ function renderRows(h) {
   }
 }
 
+function updateArrows() {
+  for (const wrap of document.querySelectorAll(".track-wrap")) {
+    const track = wrap.querySelector(".track");
+    const overflow = track.scrollWidth > track.clientWidth + 4;
+    wrap.querySelectorAll(".arrow").forEach((a) => a.classList.toggle("hidden", !overflow));
+  }
+}
+window.addEventListener("resize", updateArrows);
+
 function renderHome() {
   const h = state.home;
   renderLabels(h);
   renderHero(h);
   renderRows(h);
+  updateArrows();
   const t = h.engine_timings_ms;
   $("engine-line").textContent = `Engine: local, same handler as AWS Lambda · ranker ${t.ranker.toFixed(1)} ms · request ${t.server_total.toFixed(1)} ms · whole page ${h.page_ms} ms · ` +
     `model ${h.model}${h.device_simulated ? ` · device ${h.device_simulated} (SIMULATED)` : ""}`;
@@ -205,7 +219,7 @@ async function feedback(movie, reward) {
   try {
     await api("/api/feedback", { user: state.user, movie: movie.movie_id, reward });
     toast(`SIMULATED ${reward ? "like" : "dislike"} recorded for “${movie.title}”. The bandit updates its counts and picks again.`);
-    await loadHome(true);
+    await loadHome(true, true);
   } catch (e) {
     toast(`Feedback failed: ${e.message}`);
   }
@@ -264,7 +278,7 @@ function rowExplanation(rowId) {
 
 async function openDetail(movie, rowId) {
   const body = $("modal-body");
-  body.replaceChildren(
+  fill(body,
     el("div", { class: "m-top" },
       poster(movie),
       el("div", {},
@@ -278,7 +292,7 @@ async function openDetail(movie, rowId) {
   const why = $("why");
   try {
     const e = await api(`/api/explain?${query({ movie: movie.movie_id })}`);
-    why.replaceChildren(
+    fill(why,
       el("h4", { text: "Why this title?" }),
       el("div", { class: "score-line", text: `Ranker score ${e.score.toFixed(4)}` + (e.rank_in_main_list ? ` · #${e.rank_in_main_list} of the main shortlist` : " · new-release lane") +
         ` · model ${e.model}` }),
@@ -287,7 +301,7 @@ async function openDetail(movie, rowId) {
       el("p", { class: "note", text: e.note }),
       el("details", { class: "clues" }, el("summary", { text: `All ${e.clues.length} clues the ranker saw` }), clueTable(e.clues)));
   } catch (err) {
-    why.replaceChildren(el("h4", { text: "Why this title?" }),
+    fill(why, el("h4", { text: "Why this title?" }),
       el("p", { class: "note", text: (rowExplanation(rowId) || "This title was not scored by the ranker.") +
         (err.status === 404 ? " It is not among this person's 230 candidates at this moment, so the ranker did not score it." : ` (${err.message})`) }));
   }

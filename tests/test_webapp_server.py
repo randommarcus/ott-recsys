@@ -144,3 +144,24 @@ def test_errors_are_short_and_fixed(srv):
 def test_movie_details_come_from_the_local_tmdb_cache(srv):
     status, m = call(srv, "/api/movie?id=2571")  # The Matrix
     assert status == 200 and m["title"] == "The Matrix" and m["year"] == 1999 and m["overview"]
+
+
+def fetch(srv, path):
+    with urllib.request.urlopen(f"http://127.0.0.1:{srv[0].server_address[1]}{path}") as r:
+        return r.status, r.headers, r.read()
+
+
+@real
+def test_the_page_and_its_files_are_served_fresh(srv):
+    status, headers, body = fetch(srv, "/")
+    assert status == 200 and headers["Content-Type"].startswith("text/html") and b"/static/app.js" in body and b"TMDB" in body
+    for path, ctype in (("/static/app.js", "application/javascript"), ("/static/app.css", "text/css")):
+        status, headers, body = fetch(srv, path)
+        assert status == 200 and headers["Content-Type"] == ctype and headers["Cache-Control"] == "no-cache" and len(body) > 1000
+
+
+@real
+def test_the_page_builds_text_safely():
+    js = (ROOT / "webapp" / "static" / "app.js").read_text()
+    assert "innerHTML" not in js  # all text goes through textContent, so titles from the data can never become markup
+    assert "fetch(path" in js and "http" not in js.split("async function api")[1].split("}")[0]  # only same-origin calls

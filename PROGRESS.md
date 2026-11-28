@@ -304,6 +304,11 @@ Sources: `reports/final/` (Markdown chapters, front matter, Appendices A to H, f
 - **Finding:** Sentence-BERT description similarity mostly matches title words ("Good", "Dark", "Coco"), which fits the content lane's weak retrieval score (Recall@200 0.078). The "Because you liked" row therefore uses item-kNN (people who liked it also liked). A possible future fix: embed the overview without the title.
 - Tests: `tests/test_webapp_server.py` (11 tests) and the two web app files in the secrets scan.
 
+## 2026-11-28 — Module 10, checkpoint W2: the page (branch `webapp`)
+- `webapp/static/` (plain HTML, CSS and JavaScript, no libraries, works offline): "Who's watching?" with six profiles; a home screen with a hero banner for the #1 pick and four scrolling rows; context controls (mid-session or 3-day break; M2 or the M3b demo with a SIMULATED device); Like/Pass on new releases (SIMULATED feedback, the bandit picks again); "Reset bandit"; a detail window with "Why this title?" (hints and all clues the ranker saw); SIMULATED labels always shown; TMDB credit in the footer.
+- Checked in a real browser: every screen, the feedback loop, the M3b switch, a baseline title that the ranker did not score (explained as such), and no console errors. Fixed on the way: a stray "null", rank numbers behind card titles, muddy card colours, the page jumping to the top after feedback, and stale cached files (page files are now served with no-cache).
+- 2 more tests (page and file serving; text is never inserted as HTML).
+
 ## Status
 - **The project is complete.** All modules (0 to 9) are done, the serving stack was deployed, measured and fully torn down, and the final report is written.
 - The test set is spent: no more test runs. Any further experiment (for example a larger user sample) is a new study, reported next to these results, never in place of them.
