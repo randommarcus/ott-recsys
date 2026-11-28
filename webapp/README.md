@@ -2,7 +2,7 @@
 
 A local web app that shows the recommendation engine at work, the way a streaming platform's home screen would. Every list comes live from the **same request-handling code that ran in AWS Lambda**, with the same models, the same 20,000 user records and the same data, running on this laptop. No cloud, no keys, no cost.
 
-**Status:** checkpoint W2 (server and page, with tests). Cards are designed title cards until the posters arrive in W3.
+**Status:** checkpoint W3 (server, page and poster download, with tests). Without posters the page shows designed title cards.
 
 ## Run it
 
@@ -11,6 +11,17 @@ A local web app that shows the recommendation engine at work, the way a streamin
 ```
 
 Then open http://127.0.0.1:8000. The server listens on this machine only (127.0.0.1), so nobody else on the network can reach it. Stop it with Ctrl+C.
+
+## Posters (once, optional)
+
+```bash
+/home/sudu/ott-recsys/.venv/bin/python webapp/fetch_posters.py --dry-run
+```
+```bash
+/home/sudu/ott-recsys/.venv/bin/python webapp/fetch_posters.py
+```
+
+The first command only counts (about 1,155 movies, about 39 MB). The second downloads the posters for every movie the six profiles can see, using your TMDB key from `.env` (read inside Python, never printed). It takes a few minutes and can be stopped and rerun. The images go to `data/processed/ml-25m_u20000_s42/webapp_posters/`, outside git. Restart the server afterwards.
 
 ## Using the page
 

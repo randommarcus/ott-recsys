@@ -309,6 +309,11 @@ Sources: `reports/final/` (Markdown chapters, front matter, Appendices A to H, f
 - Checked in a real browser: every screen, the feedback loop, the M3b switch, a baseline title that the ranker did not score (explained as such), and no console errors. Fixed on the way: a stray "null", rank numbers behind card titles, muddy card colours, the page jumping to the top after feedback, and stale cached files (page files are now served with no-cache).
 - 2 more tests (page and file serving; text is never inserted as HTML).
 
+## 2026-11-28 — Module 10, checkpoint W3: posters (branch `webapp`; download not yet run)
+- `webapp/fetch_posters.py`: posters for every movie the six profiles can see (1,155 movies: candidates, "Because you liked" and popular rows at both clock settings; about 39 MB). Step 1 looks up each poster path on TMDB (at most 10 requests per second, cached); step 2 downloads the 342-pixel image from TMDB's image server. Resumable; `--dry-run` counts without network. The key is read from `.env` (this folder, or the main project when run from the worktree), only placed in request parameters, never printed or saved. Odd poster paths are refused.
+- Page: with a poster, the hero shows it sharp on the right over a blurred copy; cards show the poster with their badges. Checked in the browser with labelled placeholder images (since deleted).
+- 9 tests against a fake TMDB (key never in output or files, reruns skip finished work, a rejected key stops at once, path checks); the secrets scan covers the script.
+
 ## Status
 - **The project is complete.** All modules (0 to 9) are done, the serving stack was deployed, measured and fully torn down, and the final report is written.
 - The test set is spent: no more test runs. Any further experiment (for example a larger user sample) is a new study, reported next to these results, never in place of them.

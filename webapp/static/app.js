@@ -135,9 +135,10 @@ function renderHero(h) {
   hero.replaceChildren();
   const top = h.rows[0].items[0];
   if (!top) return;
-  const bg = el("div", { class: "bg" });
+  const bg = el("div", { class: top.poster ? "bg blurred" : "bg" });
   bg.style.backgroundImage = top.poster ? `url("${top.poster}")` : gradient(top);
   hero.append(bg, el("div", { class: "shade" }),
+    top.poster ? el("img", { class: "side-poster", src: top.poster, alt: `Poster: ${top.title}` }) : null,
     el("div", { class: "content" },
       el("div", { class: "kicker", text: "#1 pick for you" }),
       el("h2", { text: top.title }),

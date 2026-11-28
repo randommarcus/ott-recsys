@@ -20,6 +20,7 @@ API (JSON):
 Request clock, device and bandit feedback are SIMULATED; every response says so. Errors carry a fixed message or an exception type only."""
 import argparse
 import json
+import os
 import re
 import sys
 import threading
@@ -39,7 +40,7 @@ from ott_recsys.config import Config  # noqa: E402
 CFG = Config(dataset_name="ml-25m", sample_users=20000, sample_seed=42)
 HOST = "127.0.0.1"
 STATIC = HERE / "static"
-POSTER_DIR = CFG.out_dir / "webapp_posters"  # filled in checkpoint W3 (git-ignored data folder)
+POSTER_DIR = Path(os.environ.get("OTT_WEBAPP_POSTERS", str(CFG.out_dir / "webapp_posters")))  # filled by fetch_posters.py (git-ignored); override for tests
 TMDB_CACHE = ROOT / "data" / "raw" / "tmdb"
 ROW_LEN = 12
 SHELF_S = 365 * 86400
