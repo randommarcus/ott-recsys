@@ -134,6 +134,10 @@ The function URL accepts only signed AWS requests. To show the service in a few 
 
 A streaming-style home screen that shows the engine at work, live, on your laptop: "Who's watching?" profiles, a hero banner for the #1 pick, rows of top picks, new releases chosen by the bandit (with simulated Like and Pass), "Because you liked …", and the popularity baseline for contrast. Any title opens a "Why this title?" panel with the clues the ranker used. Context controls switch between mid-session and a 3-day break, and to the simulated-device demo model.
 
+![The web app: the #1 pick and the ranker's top picks for a MovieLens user who likes action and sci-fi](webapp/screenshot.jpg)
+
+*The home screen for user 140080 (Action and Sci-Fi). Posters and descriptions: The Movie Database (TMDB). This product uses the TMDB API but is not endorsed or certified by TMDB.*
+
 It runs the **same request-handling code that ran in AWS Lambda**, with the same models and user records, behind a small local server that listens on your laptop only. No cloud, no keys, no cost.
 
 ```bash
