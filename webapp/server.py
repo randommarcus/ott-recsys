@@ -15,6 +15,7 @@ API (JSON):
          popular_now (the popularity BASELINE, for contrast). record=1 counts the new-release impressions (in memory only).
   GET  /api/explain?user=63&movie=1234&gap=10&model=M2  the clues the ranker saw for one movie in this request, with plain-language hints
   GET  /api/movie?id=1234                                details for one movie (title, year, genres, overview from the TMDB cache)
+  GET  /api/search?q=matrix                              title search over the whole catalog (starts-with first, then by number of likes)
   POST /api/feedback  {"user": 63, "movie": 1234, "reward": 1}   a SIMULATED like (1) or dislike (0) for a new release
   POST /api/reset                                        clears the in-memory bandit counts
 Request clock, device and bandit feedback are SIMULATED; every response says so. Errors carry a fixed message or an exception type only."""
@@ -100,6 +101,14 @@ class Engine:
         data = json.loads((HERE / "profiles.json").read_text())
         self.profiles = {p["user_id"]: p for p in data["profiles"]}
         self._pop_cache = {}
+        # search: display titles, plus how many likes each movie has in the whole history (for ordering the matches)
+        likes = np.diff(b.pop_start)
+        self._search = []
+        for mid, (ml_title, _) in self._ml.items():
+            c = int(b.cat_index([mid])[0])
+            if c >= 0:
+                title, year = display_title(ml_title)
+                self._search.append((mid, title.lower(), int(likes[c])))
         posters = POSTER_DIR / "index.json"
         self.posters = {int(k): v for k, v in json.loads(posters.read_text()).items()} if posters.exists() else {}
 
@@ -265,6 +274,20 @@ class Engine:
                 "note": "These are the clues the ranker saw for this movie. Its score comes from 351 trees combining all of them, "
                         "so the hints describe the clues; they are not an exact breakdown of the score."}
 
+    def search(self, q: str, limit: int = 12) -> dict:
+        q = " ".join(q.lower().split())
+        if len(q) < 2:
+            raise ApiError(400, "type at least 2 characters")
+        if len(q) > 80:
+            raise ApiError(400, "search text is too long")
+        hits = []
+        for mid, title, likes in self._search:
+            if q in title:
+                rank = 0 if title.startswith(q) else 1 if f" {q}" in f" {title}" else 2
+                hits.append((rank, -likes, title, mid))
+        hits.sort()
+        return {"query": q, "results": [self.movie(mid) for _, _, _, mid in hits[:limit]], "total": len(hits)}
+
     def feedback(self, user: int, movie_id: int, reward: int) -> dict:
         with self.lock:
             c = self._cat(movie_id)
@@ -341,6 +364,8 @@ def make_handler(engine: Engine):
                                        _int(q, "record", 1) == 1)
                 if p == "/api/explain":
                     return engine.explain(_int(q, "user"), _int(q, "movie"), _float(q, "gap", 10.0), q.get("model", ["M2"])[0], q.get("device", ["tv"])[0])
+                if p == "/api/search":
+                    return engine.search(q.get("q", [""])[0])
                 if p == "/api/movie":
                     return engine.movie(_int(q, "id"))
                 if p in ("/", "/index.html"):
@@ -393,14 +418,30 @@ def make_server(port: int = 8000, engine: Engine | None = None):
     return server, engine
 
 
+def open_browser(url: str) -> None:
+    """Open the page in the default browser. Under WSL, the Windows browser (it can reach 127.0.0.1 in WSL)."""
+    import subprocess
+    import webbrowser
+    try:
+        if "microsoft" in Path("/proc/version").read_text().lower():
+            subprocess.run(["explorer.exe", url], check=False, timeout=10)
+            return
+    except OSError:
+        pass
+    webbrowser.open(url)
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--port", type=int, default=8000)
+    ap.add_argument("--open", action="store_true", help="open the page in the browser once the server is ready")
     args = ap.parse_args(argv)
     print("Loading the engine (bundle, 20,000 user records, movie details)...", flush=True)
     server, engine = make_server(args.port)
     print(f"Ready: open http://{HOST}:{server.server_address[1]} in your browser. "
           f"{len(engine.profiles)} profiles, {len(engine.posters)} posters. Press Ctrl+C to stop.", flush=True)
+    if args.open:
+        threading.Timer(0.5, open_browser, args=(f"http://{HOST}:{server.server_address[1]}",)).start()
     try:
         server.serve_forever()
     except KeyboardInterrupt:
