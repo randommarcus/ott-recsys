@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OTT Recommender</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <!-- Who's watching? -->
+  <section id="profiles-screen" class="screen" aria-labelledby="profiles-title">
+    <div class="brand brand-big">OTT<span>Recommender</span></div>
+    <h1 id="profiles-title">Who's watching?</h1>
+    <div id="profile-grid" class="profile-grid" role="list"></div>
+    <p class="fineprint">Real MovieLens users from the 20,000-user sample. Each label is the two genres that user likes most compared with the average viewer.</p>
+  </section>
+
+  <!-- Home -->
+  <section id="home-screen" class="screen hidden">
+    <header class="topbar">
+      <div class="brand">OTT<span>Recommender</span></div>
+      <nav class="controls" aria-label="Context controls">
+        <label class="control">
+          <span>When</span>
+          <select id="ctl-gap">
+            <option value="10">Just now (mid-session)</option>
+            <option value="4320">After a 3-day break</option>
+          </select>
+        </label>
+        <label class="control">
+          <span>Model</span>
+          <select id="ctl-model">
+            <option value="M2">M2: the real ranker</option>
+            <option value="M3b">M3b: device demo (SIMULATED)</option>
+          </select>
+        </label>
+        <label class="control hidden" id="ctl-device-wrap">
+          <span>Device (SIMULATED)</span>
+          <select id="ctl-device">
+            <option value="tv">TV</option>
+            <option value="mobile">Mobile</option>
+            <option value="web">Web</option>
+            <option value="tablet">Tablet</option>
+          </select>
+        </label>
+        <button id="btn-reset" class="ghost" type="button" title="Clear the in-memory bandit counts">Reset bandit</button>
+        <button id="btn-switch" class="avatar-btn" type="button" aria-label="Switch profile"></button>
+      </nav>
+    </header>
+
+    <div id="labels" class="labels" aria-live="polite"></div>
+
+    <div id="hero" class="hero"></div>
+    <main id="rows" class="rows"></main>
+
+    <footer class="footer">
+      <p id="engine-line"></p>
+      <p>Every list comes from the same request-handling code that ran in AWS Lambda, running on this laptop (in-memory store, exact search). Request clock, device and new-release likes are SIMULATED.</p>
+      <p>This product uses the TMDB API but is not endorsed or certified by TMDB. Movie data: MovieLens 25M (GroupLens Research).</p>
+    </footer>
+  </section>
+
+  <!-- Detail and "Why this title?" -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <button id="modal-close" class="modal-close" type="button" aria-label="Close">&times;</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  <div id="loading" class="loading hidden" aria-hidden="true"><div class="spinner"></div></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
