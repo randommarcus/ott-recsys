@@ -11,7 +11,7 @@ API (JSON):
   GET  /api/health
   GET  /api/profiles                                     the "Who's watching?" profiles (webapp/profiles.json)
   GET  /api/home?user=63&gap=10&model=M2&device=tv&record=1
-         rows: top_picks (the ranker, positions 1-18), new_releases (UCB, SIMULATED feedback), because_you_liked (description similarity),
+         rows: top_picks (the ranker, positions 1-18), new_releases (UCB, SIMULATED feedback), because_you_liked (item-kNN on past likes),
          popular_now (the popularity BASELINE, for contrast). record=1 counts the new-release impressions (in memory only).
   GET  /api/explain?user=63&movie=1234&gap=10&model=M2  the clues the ranker saw for one movie in this request, with plain-language hints
   GET  /api/movie?id=1234                                details for one movie (title, year, genres, overview from the TMDB cache)
@@ -188,19 +188,12 @@ class Engine:
                     if mid not in pick_ids and len(new_rows) < ROW_LEN:
                         new_rows.append(card(mid, chosen_for_slot=None, impressions=int(n[j]), simulated_likes=int(s[j])))
 
-            # because you liked: description similarity to the profile's most recent like (train/validation history)
+            # because you liked: people who liked the profile's most recent like also liked (item-kNN, precomputed in profiles.json)
             because, anchor = [], None
             prof = self.profiles.get(user)
-            if prof and prof["recent_likes"]:
-                anchor = int(prof["recent_likes"][0])
-                ac = self._cat(anchor)
-                sims = b.emb.astype(np.float32) @ b.emb[ac].astype(np.float32)
-                for c in np.argsort(-sims):
-                    mid = int(b.catalog[c])
-                    if c != ac and c not in seen:
-                        because.append(card(mid, similarity=round(float(sims[c]), 3)))
-                    if len(because) >= ROW_LEN:
-                        break
+            if prof and prof.get("because_you_liked"):
+                anchor = int(prof["because_anchor"])
+                because = [card(m) for m in prof["because_you_liked"] if self._cat(m) not in seen][:ROW_LEN]
 
             # popular now: the popularity BASELINE as of the request time, excluding what the user already rated
             pop = self._pop_asof(t_req)
@@ -215,7 +208,7 @@ class Engine:
                 {"id": "new_releases", "title": "New releases for you", "kind": "bandit", "items": new_rows,
                  "note": "Picked by the UCB bandit (c = 0.2). Likes are SIMULATED: SIMULATION, NOT AN A/B TEST."},
                 {"id": "because_you_liked", "title": f"Because you liked {self.movie(anchor)['title']}" if anchor else "Because you liked", "kind": "content",
-                 "items": because, "note": "Similar descriptions (Sentence-BERT), not ranked by the model."},
+                 "items": because, "note": "People who liked it also liked these (item-kNN on past likes), not ranked by the model."},
                 {"id": "popular_now", "title": "Popular right now", "kind": "baseline", "items": popular,
                  "note": "The simple popularity baseline, for comparison: the same list for everyone, minus what you have rated."}]
         return {"user": user, "profile": prof, "model": model, "device_simulated": resp["device_simulated"], "clock": resp["clock"],

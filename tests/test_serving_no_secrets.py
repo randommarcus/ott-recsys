@@ -76,6 +76,7 @@ def _files():
         files += sorted((ROOT / "scripts").glob(pat))
     files.append(ROOT / "src" / "ott_recsys" / "zilliz_collections.py")
     files.append(ROOT / "src" / "ott_recsys" / "serving_client.py")
+    files += [ROOT / "webapp" / "server.py", ROOT / "webapp" / "pick_profiles.py"]
     return files
 
 

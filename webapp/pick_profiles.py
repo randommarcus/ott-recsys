@@ -87,13 +87,29 @@ def main() -> int:
                 used.update(label(u))
                 break
 
+    # "Because you liked X": people who liked X also liked (item-kNN cosine on train + validation likes), minus what the user rated
+    pop = likes["item_id"].value_counts()
+    likers = likes.groupby("item_id")["user_id"].apply(np.array)
+
+    def also_liked(anchor, seen, k=12):
+        ua = likers.get(anchor, np.array([], dtype=np.int64))
+        co = likes[likes["user_id"].isin(ua)]["item_id"].value_counts().drop(anchor, errors="ignore")
+        co = co[(co >= 3) & ~co.index.isin(seen)]
+        sim = (co / np.sqrt(len(ua) * pop[co.index])).sort_values(ascending=False, kind="mergesort")
+        return [int(m) for m in sim.index[:k]]
+
     profiles = []
     for u in chosen:
         top = label(u)
+        rec = record_at(a, index[u])
+        seen = set(int(m) for m in b.catalog[rec["seen"]])
+        recent = [int(m) for m in by_user[u][-8:][::-1]]  # newest first
         profiles.append({"user_id": u, "label": f"{top[0]} and {top[1]}", "top_genres": top, "n_likes": int(len(by_user[u])),
-                         "recent_likes": [int(m) for m in by_user[u][-8:][::-1]]})  # newest first
+                         "recent_likes": recent, "because_anchor": recent[0], "because_you_liked": also_liked(recent[0], seen)})
     OUT.write_text(json.dumps({"note": "Real MovieLens users from the 20,000-user sample (train and validation likes only). "
-                                       "Labels are the two genres each user likes most above average.", "profiles": profiles}, indent=1))
+                                       "Labels are the two genres each user likes most above average. because_you_liked: people who liked the "
+                                       "anchor also liked (item-kNN cosine, at least 3 shared likers), excluding what the user rated.",
+                               "profiles": profiles}, indent=1))
     for p in profiles:
         print(f"  user {p['user_id']:>6}  {p['label']:<28} likes {p['n_likes']}")
     print(f"wrote {OUT.relative_to(ROOT)} ({len(profiles)} profiles)")

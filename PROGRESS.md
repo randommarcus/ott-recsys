@@ -297,6 +297,13 @@ Sources: `reports/final/` (Markdown chapters, front matter, Appendices A to H, f
 - Results in `reports/recheck_2026-11-27/` (with a comparison README), reported beside the October numbers, not in place of them. Final report updated (Section 5.6, Table B.8, summary, cost note about $3.20, Appendix A repository link, 370 tests); README updated. Local documents (LLD, synopsis, guide, deck, script) updated too.
 - The service stays up for the presentation; tear it down afterwards (`aws_teardown.py --confirm DELETE-OTT`, `zilliz_teardown.py --confirm DROP-ZILLIZ`).
 
+## 2026-11-28 — Module 10, checkpoint W1: local web app server (branch `webapp`, not merged)
+- Option B chosen after the presentation: a streaming-style web app driven by the real request handler on the laptop (no cloud). Built on the `webapp` branch in a separate worktree (`../ott-recsys-webapp`, data linked, not copied); main is untouched until you approve a merge.
+- `webapp/server.py` (standard library only, listens on 127.0.0.1): `/api/home` (top picks from the ranker, new releases from UCB with SIMULATED feedback, "Because you liked", popularity baseline), `/api/explain` (the 37 clues and plain hints for one movie), `/api/feedback`, `/api/reset`, `/api/movie`, `/api/profiles`, `/api/health`. Errors carry fixed messages or exception types only.
+- `webapp/pick_profiles.py` -> `webapp/profiles.json`: six real MovieLens users with six different leading tastes (user 63 included); likes from train and validation only.
+- **Finding:** Sentence-BERT description similarity mostly matches title words ("Good", "Dark", "Coco"), which fits the content lane's weak retrieval score (Recall@200 0.078). The "Because you liked" row therefore uses item-kNN (people who liked it also liked). A possible future fix: embed the overview without the title.
+- Tests: `tests/test_webapp_server.py` (11 tests) and the two web app files in the secrets scan.
+
 ## Status
 - **The project is complete.** All modules (0 to 9) are done, the serving stack was deployed, measured and fully torn down, and the final report is written.
 - The test set is spent: no more test runs. Any further experiment (for example a larger user sample) is a new study, reported next to these results, never in place of them.

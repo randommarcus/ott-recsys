@@ -1,5 +1,5 @@
 {
- "note": "Real MovieLens users from the 20,000-user sample (train and validation likes only). Labels are the two genres each user likes most above average.",
+ "note": "Real MovieLens users from the 20,000-user sample (train and validation likes only). Labels are the two genres each user likes most above average. because_you_liked: people who liked the anchor also liked (item-kNN cosine, at least 3 shared likers), excluding what the user rated.",
  "profiles": [
   {
    "user_id": 63,
@@ -18,6 +18,21 @@
     88163,
     6155,
     96821
+   ],
+   "because_anchor": 177765,
+   "because_you_liked": [
+    166461,
+    187541,
+    177593,
+    122916,
+    152081,
+    122912,
+    122918,
+    122906,
+    179401,
+    180095,
+    187593,
+    122926
    ]
   },
   {
@@ -37,6 +52,21 @@
     8665,
     2571,
     5418
+   ],
+   "because_anchor": 94777,
+   "because_you_liked": [
+    5459,
+    86880,
+    95510,
+    90405,
+    81229,
+    90249,
+    86332,
+    8644,
+    103335,
+    81564,
+    102903,
+    110553
    ]
   },
   {
@@ -56,6 +86,21 @@
     74685,
     183869,
     70159
+   ],
+   "because_anchor": 100810,
+   "because_you_liked": [
+    114044,
+    151639,
+    90469,
+    156726,
+    113252,
+    110591,
+    121231,
+    27788,
+    90376,
+    80969,
+    57274,
+    55280
    ]
   },
   {
@@ -75,6 +120,21 @@
     1289,
     3507,
     1136
+   ],
+   "because_anchor": 1784,
+   "because_you_liked": [
+    1704,
+    1265,
+    1961,
+    1393,
+    2268,
+    2396,
+    1923,
+    2762,
+    1617,
+    356,
+    1270,
+    1682
    ]
   },
   {
@@ -94,6 +154,21 @@
     1259,
     4963,
     1610
+   ],
+   "because_anchor": 4034,
+   "because_you_liked": [
+    4226,
+    3481,
+    3317,
+    5669,
+    1090,
+    1208,
+    6711,
+    3160,
+    858,
+    608,
+    1673,
+    3911
    ]
   },
   {
@@ -113,6 +188,21 @@
     40815,
     69844,
     54001
+   ],
+   "because_anchor": 51662,
+   "because_you_liked": [
+    49272,
+    32587,
+    33794,
+    44191,
+    54286,
+    3578,
+    8665,
+    48516,
+    2571,
+    5418,
+    6874,
+    45722
    ]
   }
  ]
