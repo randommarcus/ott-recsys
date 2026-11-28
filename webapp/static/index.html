@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>OTT Recommender</title>
-  <link rel="stylesheet" href="/static/app.css?v=5">
+  <link rel="stylesheet" href="/static/app.css?v=7">
 </head>
 <body>
   <!-- Who's watching? -->
@@ -13,12 +13,17 @@
     <h1 id="profiles-title">Who's watching?</h1>
     <div id="profile-grid" class="profile-grid" role="list"></div>
     <p class="fineprint">Real MovieLens users from the 20,000-user sample. Each label is the two genres that user likes most compared with the average viewer.</p>
+    <button id="btn-about-2" class="ghost" type="button">About this app</button>
   </section>
 
   <!-- Home -->
   <section id="home-screen" class="screen hidden">
     <header class="topbar">
       <div class="brand">OTT<span>Recommender</span></div>
+      <div class="search" role="search">
+        <input id="search" type="search" placeholder="Search titles" autocomplete="off" aria-label="Search titles" aria-controls="search-results">
+        <div id="search-results" class="search-results hidden" role="listbox"></div>
+      </div>
       <nav class="controls" aria-label="Context controls">
         <label class="control">
           <span>When</span>
@@ -44,6 +49,7 @@
           </select>
         </label>
         <button id="btn-reset" class="ghost" type="button" title="Clear the in-memory bandit counts">Reset bandit</button>
+        <button id="btn-about" class="ghost" type="button">About</button>
         <button id="btn-switch" class="avatar-btn" type="button" aria-label="Switch profile"></button>
       </nav>
     </header>
@@ -71,6 +77,6 @@
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
   <div id="loading" class="loading hidden" aria-hidden="true"><div class="spinner"></div></div>
 
-  <script src="/static/app.js?v=5"></script>
+  <script src="/static/app.js?v=7"></script>
 </body>
 </html>

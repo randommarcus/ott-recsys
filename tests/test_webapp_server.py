@@ -165,3 +165,27 @@ def test_the_page_builds_text_safely():
     js = (ROOT / "webapp" / "static" / "app.js").read_text()
     assert "innerHTML" not in js  # all text goes through textContent, so titles from the data can never become markup
     assert "fetch(path" in js and "http" not in js.split("async function api")[1].split("}")[0]  # only same-origin calls
+
+
+@real
+def test_search_finds_titles_in_a_sensible_order(srv):
+    status, r = call(srv, "/api/search?q=toy%20story")
+    assert status == 200 and [m["title"] for m in r["results"][:3]] == ["Toy Story", "Toy Story 2", "Toy Story 3"]
+    status, r = call(srv, "/api/search?q=matrix")
+    assert r["results"][0]["title"] == "The Matrix" and r["total"] >= 3
+    assert call(srv, "/api/search?q=a")[0] == 400 and call(srv, "/api/search?q=" + "x" * 81)[0] == 400
+    assert call(srv, "/api/search?q=zzqqxxnotamovie")[1]["results"] == []
+
+
+def test_start_script_uses_the_server_with_open():
+    sh = (ROOT / "webapp" / "start.sh").read_text()
+    assert "webapp/server.py --open" in sh and "git rev-parse --git-common-dir" in sh
+    S2 = load("server")
+    assert S2.HOST == "127.0.0.1"
+
+
+def test_enter_in_search_cannot_close_the_window_it_opens():
+    js = (ROOT / "webapp" / "static" / "app.js").read_text()
+    enter = js.split('e.key === "Enter" && searchHits.length')[1][:200]
+    assert "e.preventDefault()" in enter  # found in the browser check: Enter used to press the Close button too
+    assert '$("modal-close").focus();\n' not in js  # focus moves after the key event, never during it

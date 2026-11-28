@@ -274,6 +274,7 @@ function rowExplanation(rowId) {
   return {
     because_you_liked: "This title comes from the “Because you liked” row: people who liked that film also liked it.",
     popular_now: "This title comes from the popularity baseline: the most-liked films, the same for everyone.",
+    search: "You found this title with search.",
   }[rowId] || "";
 }
 
@@ -289,7 +290,7 @@ async function openDetail(movie, rowId) {
         el("p", { class: "m-overview", text: movie.overview || "No description in the TMDB data for this title." }))),
     el("div", { class: "why", id: "why" }, el("h4", { text: "Why this title?" }), el("p", { class: "note", text: "Asking the ranker…" })));
   $("modal").classList.remove("hidden");
-  $("modal-close").focus();
+  setTimeout(() => $("modal-close").focus(), 0);  // after the key that opened the window has finished
   const why = $("why");
   try {
     const e = await api(`/api/explain?${query({ movie: movie.movie_id })}`);
@@ -304,11 +305,87 @@ async function openDetail(movie, rowId) {
   } catch (err) {
     fill(why, el("h4", { text: "Why this title?" }),
       el("p", { class: "note", text: (rowExplanation(rowId) || "This title was not scored by the ranker.") +
-        (err.status === 404 ? " It is not among this person's 230 candidates at this moment, so the ranker did not score it." : ` (${err.message})`) }));
+        (err.status === 404 ? " It is not among this person's 230 candidates at this moment, so the ranker did not score it" +
+          (rowId === "search" ? ": the shortlist step would not put it in front of this person now." : ".") : ` (${err.message})`) }));
   }
 }
 
 function closeModal() { $("modal").classList.add("hidden"); }
+
+// ---------------------------------------------------------------- About / Credits
+function openAbout() {
+  fill($("modal-body"), el("div", { class: "about" },
+    el("h3", { id: "modal-title", text: "About this app" }),
+    el("p", { text: "A streaming-style home screen that shows a hyper-personalized recommendation engine at work. It was built as an MBA (Business Analytics) project." }),
+    el("h4", { text: "What runs behind the page" }),
+    el("p", { text: "Every list comes live from the same request-handling code that ran in AWS Lambda, with the same models and the same 20,000 user records, running on this laptop. " +
+      "Nothing is sent anywhere: the server listens on this machine only." }),
+    el("ul", {},
+      el("li", { text: "Top picks: a two-tower model (TensorFlow) shortlists 230 of 33,392 movies; an XGBoost ranker with 37 clues orders them." }),
+      el("li", { text: "New releases: a UCB bandit picks two titles that have no ratings yet and learns from your Like and Pass clicks." }),
+      el("li", { text: "Because you liked: people who liked that film also liked these (item-kNN on past likes)." }),
+      el("li", { text: "Popular right now: the simple popularity baseline, shown for comparison." })),
+    el("h4", { text: "What is simulated" }),
+    el("ul", {},
+      el("li", { text: "The request clock: MovieLens ends in 2019, so each request is dated the person's last activity plus a chosen gap." }),
+      el("li", { text: "The device: MovieLens has none. The M3b model reacts to a planted effect, a pipeline demonstration, not a finding." }),
+      el("li", { text: "Likes on new releases: your clicks are SIMULATED feedback. SIMULATION, NOT AN A/B TEST." })),
+    el("p", { text: "The profiles are real MovieLens users (anonymous numbers), labelled by the genres they like more than the average viewer." }),
+    el("h4", { text: "Credits" }),
+    el("p", { text: "Ratings: MovieLens 25M, GroupLens Research, University of Minnesota (Harper & Konstan, 2015). Movie descriptions and posters: The Movie Database (TMDB)." }),
+    el("p", { class: "credit", text: "This product uses the TMDB API but is not endorsed or certified by TMDB." }),
+    el("p", { text: "Code and reports: github.com/randommarcus/ott-recsys" })));
+  $("modal").classList.remove("hidden");
+  setTimeout(() => $("modal-close").focus(), 0);
+}
+
+// ---------------------------------------------------------------- search
+let searchTimer = null, searchSeq = 0, searchHits = [], searchActive = -1;
+function closeSearch() { $("search-results").classList.add("hidden"); searchActive = -1; }
+
+function renderSearch(data) {
+  const box = $("search-results");
+  searchHits = data.results;
+  searchActive = -1;
+  fill(box, data.results.length
+    ? data.results.map((m, i) => el("button", { class: "sr-item", type: "button", role: "option", "data-i": i,
+        onclick: () => { closeSearch(); openDetail(m, "search"); } },
+        poster(m),
+        el("div", {}, el("div", { class: "sr-title", text: m.title }), el("div", { class: "sr-meta", text: meta(m) }))))
+    : [el("div", { class: "sr-empty", text: "No title matches." })],
+    data.total > data.results.length ? el("div", { class: "sr-empty", text: `Showing ${data.results.length} of ${data.total} matches` }) : null);
+  box.classList.remove("hidden");
+}
+
+$("search").addEventListener("input", (e) => {
+  const q = e.target.value.trim();
+  clearTimeout(searchTimer);
+  if (q.length < 2) { closeSearch(); return; }
+  const seq = ++searchSeq;
+  searchTimer = setTimeout(async () => {
+    try {
+      const data = await fetch(`/api/search?${new URLSearchParams({ q })}`).then((r) => r.json());
+      if (seq === searchSeq && data.results) renderSearch(data);  // ignore answers to older keystrokes
+    } catch (err) { /* the page keeps working without search */ }
+  }, 180);
+});
+$("search").addEventListener("keydown", (e) => {
+  const items = [...document.querySelectorAll(".sr-item")];
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+    if (!items.length) return;
+    e.preventDefault();
+    searchActive = (searchActive + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
+    items.forEach((n, i) => n.classList.toggle("active", i === searchActive));
+  } else if (e.key === "Enter" && searchHits.length) {
+    e.preventDefault();  // this Enter must not also press the Close button that gets the focus next
+    const m = searchHits[Math.max(0, searchActive)];
+    closeSearch();
+    openDetail(m, "search");
+  } else if (e.key === "Escape") {
+    closeSearch();
+  }
+});
+document.addEventListener("click", (e) => { if (!e.target.closest(".search")) closeSearch(); });
 
 // ---------------------------------------------------------------- wiring
 $("modal-close").addEventListener("click", closeModal);
@@ -322,6 +399,8 @@ $("ctl-model").addEventListener("change", (e) => {
   loadHome(false);
 });
 $("ctl-device").addEventListener("change", (e) => { state.device = e.target.value; loadHome(false); });
+$("btn-about").addEventListener("click", openAbout);
+$("btn-about-2").addEventListener("click", openAbout);
 $("btn-reset").addEventListener("click", async () => {
   await api("/api/reset", {});
   toast("Bandit counts cleared: every new release starts again at 0 impressions.");

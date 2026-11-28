@@ -2,15 +2,15 @@
 
 A local web app that shows the recommendation engine at work, the way a streaming platform's home screen would. Every list comes live from the **same request-handling code that ran in AWS Lambda**, with the same models, the same 20,000 user records and the same data, running on this laptop. No cloud, no keys, no cost.
 
-**Status:** checkpoint W3 (server, page and poster download, with tests). Without posters the page shows designed title cards.
+**Status:** complete (checkpoints W1 to W4). Without posters the page shows designed title cards.
 
 ## Run it
 
 ```bash
-/home/sudu/ott-recsys/.venv/bin/python webapp/server.py
+bash webapp/start.sh
 ```
 
-Then open http://127.0.0.1:8000. The server listens on this machine only (127.0.0.1), so nobody else on the network can reach it. Stop it with Ctrl+C.
+This starts the server and opens http://127.0.0.1:8000 in your browser (or run `webapp/server.py` yourself and open that address). The server listens on this machine only (127.0.0.1), so nobody else on the network can reach it. Stop it with Ctrl+C.
 
 ## Posters (once, optional)
 
@@ -30,6 +30,10 @@ The first command only counts (about 1,155 movies, about 39 MB). The second down
 3. **Context controls (top right):** *When* switches between mid-session and a 3-day break; *Model* switches to the M3b device demo, which shows a SIMULATED device selector.
 4. **New releases:** *Like* or *Pass* records SIMULATED feedback; the bandit updates and picks again. *Reset bandit* starts the counts from zero.
 5. **Any card:** opens the details and "Why this title?", with all the clues the ranker saw.
+6. **Search** (top bar): type at least two letters, use the arrow keys or the mouse, Enter opens the title. A title outside the person's 230 candidates is shown with a note that the ranker did not score it.
+7. **About** explains what runs behind the page, what is simulated, and the credits.
+
+A walk-through with what to say for each screen is in `reports/module9_demo_guide.md` (rung 0).
 
 ## What the home screen shows
 

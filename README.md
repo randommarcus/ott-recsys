@@ -2,7 +2,7 @@
 
 An MBA (Business Analytics) Semester 4 project. It builds a full movie recommendation pipeline for a streaming (OTT) service, tests it against simple baselines on held-out future data, and serves it from AWS Lambda with a hosted vector database.
 
-**Status: complete.** All modules are done. The service was deployed on AWS, measured, and removed to stop costs; on 27 November 2026 it was redeployed from the same files and re-checked.
+**Status: complete.** All modules are done. The service was deployed on AWS, measured, and removed to stop costs; on 27 November 2026 it was redeployed from the same files and re-checked. Module 10 adds a streaming-style web app that runs the same engine on a laptop (see [Web App](#web-app)).
 
 ## Start Here (10-Minute Tour)
 
@@ -57,6 +57,7 @@ The full test output is `reports/module8_test_results.txt`.
 | `src/ott_recsys/` | The library: data and splits (`config.py`, `data.py`), baselines, evaluation, two-tower, content, NCF, ranker, bandit |
 | `src/ott_recsys/serving/` | The Lambda function: handler, DynamoDB store, Zilliz search client, numpy tree and NCF evaluators, UCB |
 | `scripts/` | One script per step (see below); deployment, teardown and report builders |
+| `webapp/` | The streaming-style web app (Module 10): local server, page, profiles and poster download |
 | `scripts/cloudshell/` | DynamoDB load and Lambda deploy scripts (also usable from AWS CloudShell) |
 | `tests/` | Pytest suite, all offline (cloud calls are faked) |
 | `infra/iam/` | IAM policies for the deploy user and the Lambda role, with the account number replaced by a placeholder |
@@ -128,6 +129,18 @@ The heavier modules (4 to 7) take hours on a laptop and run under a memory guard
 The serving stack was deployed, measured and then fully removed. To deploy it again, follow `reports/module9_runbook.md` (or the shorter `reports/module9_demo_guide.md`) (account checklist in `reports/module9_account_setup.md`). In short: permission test, load Zilliz, load DynamoDB, store the Zilliz key in SSM, deploy Lambda, smoke test, then tear down with `scripts/aws_teardown.py` and `scripts/zilliz_teardown.py`. The teardown scripts default to a dry run.
 
 The function URL accepts only signed AWS requests. To show the service in a few seconds, `scripts/demo_live.py` prints the 20 titles for one user from the deployed function; with `--local` it runs the same request handler on the laptop, with no AWS at all. No account number, key or endpoint is stored in this repository.
+
+## Web App
+
+A streaming-style home screen that shows the engine at work, live, on your laptop: "Who's watching?" profiles, a hero banner for the #1 pick, rows of top picks, new releases chosen by the bandit (with simulated Like and Pass), "Because you liked …", and the popularity baseline for contrast. Any title opens a "Why this title?" panel with the clues the ranker used. Context controls switch between mid-session and a 3-day break, and to the simulated-device demo model.
+
+It runs the **same request-handling code that ran in AWS Lambda**, with the same models and user records, behind a small local server that listens on your laptop only. No cloud, no keys, no cost.
+
+```bash
+bash webapp/start.sh
+```
+
+Posters are optional and downloaded once with your own TMDB key (`webapp/fetch_posters.py`); without them the page shows designed title cards. Details: [`webapp/README.md`](webapp/README.md). A walk-through for demos: `reports/module9_demo_guide.md` (rung 0).
 
 ## Rebuilding the Report
 

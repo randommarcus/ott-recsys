@@ -314,6 +314,12 @@ Sources: `reports/final/` (Markdown chapters, front matter, Appendices A to H, f
 - Page: with a poster, the hero shows it sharp on the right over a blurred copy; cards show the poster with their badges. Checked in the browser with labelled placeholder images (since deleted).
 - 9 tests against a fake TMDB (key never in output or files, reruns skip finished work, a rejected key stops at once, path checks); the secrets scan covers the script.
 
+## 2026-11-28 — Module 10, checkpoint W4: finished web app (branch `webapp`)
+- Posters downloaded by you: 1,148 of 1,155 (6 have none on TMDB, 1 has no TMDB link). Hero banner darkened so light posters do not wash it out.
+- Added: title search over the whole catalogue (starts-with first, then by likes; keyboard and mouse); an About / Credits panel (what runs, what is simulated, MovieLens and TMDB credits); `webapp/start.sh` (one command: starts the server and opens the browser; works in the worktree and after the merge); the web app as rung 0 of `reports/module9_demo_guide.md` with a walk-through; a Web App section in the README.
+- Found in the browser check and fixed: pressing Enter in search opened the detail window and immediately closed it (the same key also pressed the newly focused Close button). Enter no longer carries over, and focus moves after the key event. A test guards it.
+- 24 web app tests in total.
+
 ## Status
 - **The project is complete.** All modules (0 to 9) are done, the serving stack was deployed, measured and fully torn down, and the final report is written.
 - The test set is spent: no more test runs. Any further experiment (for example a larger user sample) is a new study, reported next to these results, never in place of them.

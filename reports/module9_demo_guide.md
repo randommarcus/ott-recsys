@@ -1,17 +1,41 @@
-# Demo guide: four ways to show the project
+# Demo guide: five ways to show the project
 
 The service was removed from AWS and Zilliz after the measurements (checkpoint 6), so what can be shown depends on how much you prepare. Pick the highest rung you have time for; the lower rungs are the backups.
 
 | Rung | What it shows | Needs | Prep time | Risk on the day |
 |---|---|---|---|---|
+| 0. Web app | A streaming-style home screen driven live by the same request handler, on the laptop (Module 10) | The laptop and a browser (posters downloaded once) | 1 minute | Very low |
 | 1. Saved demo page | Lists from the live service on 2026-10-27 (sections A to D) | A browser | 2 minutes | None |
 | 2. Local engine | The same request handler as Lambda, running on the laptop | The laptop only (no AWS, no Zilliz, no internet) | 0 minutes | Very low |
 | 3. Cloud service | The real deployed Lambda, DynamoDB and Zilliz | Your AWS key, the Zilliz cluster, about 45 minutes | 45 to 60 minutes, the day before | Medium (network, cold start) |
 | 4. Recorded backup | A screen recording or saved text of rung 2 or 3 | Anything that plays video or opens text | 5 minutes | None |
 
-Do rungs 1, 2 and 4 in any case. Add rung 3 only if the guide wants to see a running cloud service.
+Rung 0 is the most visual; rungs 1, 2 and 4 are the backups. Add rung 3 only if the guide wants to see a running cloud service.
 
-**What to say honestly about each rung.** Rung 1: "These lists came from live calls on 27 October; we saved the page and removed the service to stop costs." Rung 2: "This is the same request-handling code as in the cloud, running on the laptop with exact search instead of Zilliz." Rung 3: "This is the deployed service."
+**What to say honestly about each rung.** Rung 0: "This page runs the same request-handling code that ran in AWS, on this laptop; the likes I click are simulated." Rung 1: "These lists came from live calls on 27 October; we saved the page and removed the service to stop costs." Rung 2: "This is the same request-handling code as in the cloud, running on the laptop with exact search instead of Zilliz." Rung 3: "This is the deployed service."
+
+---
+
+## Rung 0: the web app (Module 10)
+
+**Start it** (from the project folder; it opens the browser by itself):
+```bash
+bash webapp/start.sh
+```
+Stop it with Ctrl+C. Posters need a one-time download first (`webapp/fetch_posters.py`, see `webapp/README.md`); without them the page shows designed title cards.
+
+**A three-minute walk-through, with what to say:**
+
+| Step | Do | Say |
+|---|---|---|
+| 1 | Pick **User 140080 (Action and Sci-Fi)** | "These are real MovieLens users from our sample, labelled by the genres they like more than average." |
+| 2 | Point to the hero and **Top picks** | "The shortlist picks 230 of 33,392 films; the ranker orders them with 37 clues. This is exactly what the deployed service returned." |
+| 3 | Click **Why this title?** on the hero | "These are the clues the ranker saw, in plain words. The score comes from 351 trees, so these are hints, not an exact breakdown." |
+| 4 | Scroll to **New releases**, click **Like** on one | "New films have no ratings. The bandit tries them and learns; my click is SIMULATED feedback, not a real viewer." |
+| 5 | Switch **When** to "After a 3-day break" | "The context changes the list a little: a new session, a different moment." |
+| 6 | Point to **Popular right now** | "This is the simple baseline, the same for everyone. Our engine has to beat it, and on future data it did." |
+| 7 | Optional: **Model** to M3b, **Device** to Mobile | "Device is simulated: we planted a rule to show the pipeline can carry it. It says nothing about real viewers." |
+| 8 | Optional: **Search** "Toy Story", open it | "Search finds any title. If it is not in this person's shortlist, the ranker did not score it, and the page says so." |
 
 ---
 

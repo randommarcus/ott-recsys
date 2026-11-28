@@ -155,3 +155,25 @@ details.clues summary { cursor: pointer; color: var(--text-2); font-size: 14px; 
   :root { --card-w: 138px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+
+/* ---------- search ---------- */
+.search { position: relative; flex: 1; max-width: 340px; min-width: 180px; }
+.search input { width: 100%; background: var(--bg-3); border: 1px solid #303644; border-radius: 6px; padding: 9px 12px; font-size: 14px; color: var(--text); }
+.search input:focus { border-color: var(--accent); outline: none; }
+.search-results { position: absolute; top: calc(100% + 6px); left: 0; right: 0; background: var(--bg-2); border: 1px solid #303644; border-radius: 10px;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.55); max-height: 420px; overflow-y: auto; z-index: 30; }
+.sr-item { display: flex; gap: 10px; align-items: center; width: 100%; padding: 8px 10px; border: 0; background: none; text-align: left; cursor: pointer; }
+.sr-item:hover, .sr-item.active { background: var(--bg-3); }
+.sr-item .poster { width: 34px; flex: 0 0 34px; border-radius: 4px; box-shadow: none; }
+.sr-item .poster .titlecard { display: none; }
+.sr-title { font-size: 14px; }
+.sr-meta { font-size: 12px; color: var(--text-3); }
+.sr-empty { padding: 12px; color: var(--text-3); font-size: 13px; }
+#btn-about-2 { margin-top: 18px; align-self: center; }
+
+/* ---------- about ---------- */
+.about { padding: 30px 32px 34px; line-height: 1.6; color: var(--text-2); }
+.about h3 { color: var(--text); font-size: 26px; margin: 0 0 6px; }
+.about h4 { color: var(--text); margin: 20px 0 6px; font-size: 16px; }
+.about ul { margin: 6px 0; padding-left: 20px; }
+.about .credit { margin-top: 20px; padding: 12px 14px; border: 1px solid #2c3240; border-radius: 10px; background: var(--bg-3); font-size: 14px; }
