@@ -39,7 +39,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from ott_recsys.config import Config  # noqa: E402
 
 CFG = Config(dataset_name="ml-25m", sample_users=20000, sample_seed=42)
-HOST = "127.0.0.1"
+HOST = os.environ.get("OTT_WEBAPP_HOST", "127.0.0.1")  # 0.0.0.0 only inside the Docker container, published to the host's 127.0.0.1
 STATIC = HERE / "static"
 POSTER_DIR = Path(os.environ.get("OTT_WEBAPP_POSTERS", str(CFG.out_dir / "webapp_posters")))  # filled by fetch_posters.py (git-ignored); override for tests
 TMDB_CACHE = ROOT / "data" / "raw" / "tmdb"

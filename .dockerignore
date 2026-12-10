@@ -1,0 +1,16 @@
+# Keep the build context small and free of secrets and data.
+.env
+*.pem
+.git/
+.venv/
+data/
+models/
+build/
+logs/
+reports/
+notebooks/
+tests/
+infra/
+**/__pycache__/
+**/*.pyc
+webapp/screenshot.jpg
