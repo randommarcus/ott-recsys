@@ -41,7 +41,7 @@ A = {
     "churn_reduction_pp": {"conservative": 0.05, "base": 0.15, "optimistic": 0.30},  # percentage points per month
     "daily_active_share": 0.40,     # share of paid subscriptions that open the app on a given day
     "home_loads_per_day": 3,
-    "usd_inr": 85.0,
+    "usd_inr": 92.77,                # XE mid-market rate, 10 December 2026
     "other_cloud_inr_per_month": 5 * LAKH,     # production vector database, feature store, logging, monitoring, retraining compute
     "build_fte": 5, "build_months": 6,          # two ML engineers, a data engineer, a backend engineer, half a product manager and half an analyst
     "run_fte": 3,                                # upkeep, retraining, monitoring and ongoing experiments after launch

@@ -34,3 +34,5 @@ Team Pitch. (2025, October 27). *Netflix India revenue surges over 32% to ₹3,7
 ## Software Documentation and Data Sources
 
 The Movie Database. (n.d.). *TMDB API documentation*. Retrieved December 10, 2026, from https://developer.themoviedb.org/docs
+
+XE. (2026, December 10). *USD to INR: US dollar to Indian rupee mid-market exchange rate*. Retrieved December 10, 2026, from https://www.xe.com/currencyconverter/convert/?Amount=1&From=USD&To=INR

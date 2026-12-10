@@ -125,14 +125,14 @@ Table 1.4 lists the costs of building and running the recommender for three year
 | Build team | 5 people (two ML engineers, a data engineer, a backend engineer, half a product manager and half an analyst) for 6 months at ₹3 lakh a month each (assumption) | ₹90 lakh, one time |
 | Integration and experiments | App changes, A/B testing set-up and analysis (assumption) | ₹50 lakh, one time |
 | Run team | 3 people after launch for retraining, monitoring and further tests (assumption) | ₹1.08 crore a year |
-| Serving on AWS | 540 million requests a month (40% of subscribers open the app daily, 3 times a day; assumption) at US$2.90 per million (measured) and ₹85 to the dollar | ₹1.33 lakh a month |
+| Serving on AWS | 540 million requests a month (40% of subscribers open the app daily, 3 times a day; assumption) at US$2.90 per million (measured) and ₹92.77 to the dollar (XE, 2026) | ₹1.45 lakh a month |
 | Other cloud | Production vector database, logging, monitoring and retraining compute (assumption) | ₹5 lakh a month |
-| **Total, year 1** | Build in months 1 to 6, run in months 7 to 12 | **₹2.32 crore** |
-| **Total, three years** | | **₹6.00 crore** |
+| **Total, year 1** | Build in months 1 to 6, run in months 7 to 12 | **₹2.33 crore** |
+| **Total, three years** | | **₹6.04 crore** |
 
 *Source: Authors' calculation in `scripts/capstone_business_case.py`. Items marked "assumption" are not measured values.*
 
-Interestingly, serving the recommendations is the smallest cost. Even 540 million requests a month cost only about ₹1.33 lakh on AWS Lambda. The money goes into people, not servers.
+Interestingly, serving the recommendations is the smallest cost. Even 540 million requests a month cost only about ₹1.45 lakh on AWS Lambda. The money goes into people, not servers.
 
 ### 1.7.3 Benefits
 
@@ -154,7 +154,7 @@ Chart 1.1 sets the yearly cost of the recommender against the extra revenue in t
 
 *Source: Authors' calculation. The scale is logarithmic, so each step on the axis is ten times the previous one.*
 
-The point of this chart is simple. The recommender costs about ₹1.8 crore a year to run, whereas Platform X earns about ₹1,028 crore a year from subscriptions. The recommender pays for itself if it protects even a tiny share of that revenue.
+The point of this chart is simple. The recommender costs about ₹1.9 crore a year to run, whereas Platform X earns about ₹1,028 crore a year from subscriptions. The recommender pays for itself if it protects even a tiny share of that revenue.
 
 ## 1.8 Return on Investment Projection
 
@@ -167,10 +167,10 @@ Table 1.5 puts costs and benefits together over three years. We discounted futur
 | Drop in monthly churn (assumption) | 0.05 pp | 0.15 pp | 0.30 pp |
 | Extra revenue, year 1 | ₹0.82 crore | ₹2.45 crore | ₹4.91 crore |
 | Extra revenue, three years | ₹12.02 crore | ₹36.33 crore | ₹73.48 crore |
-| Cost, three years | ₹6.00 crore | ₹6.00 crore | ₹6.00 crore |
-| Net benefit, three years | ₹6.02 crore | ₹30.33 crore | ₹67.48 crore |
-| Return on investment | 100% | 506% | 1,125% |
-| Net present value at 12% | ₹4.41 crore | ₹23.66 crore | ₹53.05 crore |
+| Cost, three years | ₹6.04 crore | ₹6.04 crore | ₹6.04 crore |
+| Net benefit, three years | ₹5.99 crore | ₹30.30 crore | ₹67.44 crore |
+| Return on investment | 99% | 502% | 1,117% |
+| Net present value at 12% | ₹4.38 crore | ₹23.63 crore | ₹53.03 crore |
 | Payback | Month 21 | Month 12 | Month 10 |
 
 *Source: Authors' calculation in `scripts/capstone_business_case.py`. pp = percentage points. ROI = (benefit − cost) ÷ cost.*
@@ -183,7 +183,7 @@ Chart 1.2 shows how the cumulative net benefit builds up month by month. All thr
 
 The return figures look high, and we want to be careful with them. They are high because the cost of a recommender is small next to the revenue it protects, not because we assumed a big effect. A more useful way to read the business case is to ask: how small can the effect be before the project loses money? We call this the break-even point.
 
-At 6% monthly churn, the project breaks even over three years if it lowers churn by just **0.025 percentage points**, that is, from 6.000% to 5.975% a month. The break-even point barely moves with the churn assumption: 0.021 points at 4% churn and 0.029 points at 8% churn. Likewise, the base-scenario return stays between 426% and 607% across the same churn range.
+At 6% monthly churn, the project breaks even over three years if it lowers churn by just **0.025 percentage points**, that is, from 6.000% to 5.975% a month. The break-even point barely moves with the churn assumption: 0.022 points at 4% churn and 0.029 points at 8% churn. Likewise, the base-scenario return stays between 423% and 603% across the same churn range.
 
 All in all, the decision does not hinge on our assumptions being exactly right. It hinges on one question that only a live test can answer: do better recommendations reduce cancellations at all? Chapter 5 describes the A/B test that would settle it.
 
