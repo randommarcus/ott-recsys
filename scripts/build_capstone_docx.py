@@ -456,6 +456,7 @@ class Body:
         lines = path.read_text().splitlines()
         table, para = [], []
         num_id = [None]
+        hanging = "references" in path.name
 
         def flush():
             if para:
@@ -469,6 +470,13 @@ class Body:
                     p.alignment = WD_ALIGN_PARAGRAPH.LEFT
                     p.paragraph_format.line_spacing = 1.0
                     add_runs(p, text, size=10)
+                elif hanging:
+                    p = doc.add_paragraph()  # APA reference entry: hanging indent, left aligned (long URLs justify badly)
+                    p.alignment = WD_ALIGN_PARAGRAPH.LEFT
+                    p.paragraph_format.left_indent = Inches(0.5)
+                    p.paragraph_format.first_line_indent = Inches(-0.5)
+                    p.paragraph_format.space_after = Pt(8)
+                    add_runs(p, text)
                 else:
                     add_runs(doc.add_paragraph(), text)
                 para.clear()

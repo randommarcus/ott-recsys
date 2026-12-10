@@ -41,7 +41,7 @@ Indian platforms face the same problem with a few extra twists:
 
 The problem statement given to us by IBM asks for an "AI-driven hyper-personalized recommendation engine with real-time context". Simply put, the goal is to show each viewer, at each visit, the few titles that person is most likely to enjoy, while also giving new releases a fair chance to be seen.
 
-Unfortunately, we had no access to the private viewing logs of any Indian platform. Hence, we built and tested the engine on MovieLens 25M, a public dataset of 25 million movie ratings from the GroupLens research lab (Harper & Konstan, 2015), with movie descriptions from The Movie Database (TMDB, n.d.). We used a sample of 20,000 users, holding 3,101,914 ratings on 33,392 movies. Chapter 3 explains this choice and its limits in detail.
+Unfortunately, we had no access to the private viewing logs of any Indian platform. Hence, we built and tested the engine on MovieLens 25M, a public dataset of 25 million movie ratings from the GroupLens research lab (Harper & Konstan, 2015), with movie descriptions from The Movie Database (The Movie Database, n.d.). We used a sample of 20,000 users, holding 3,101,914 ratings on 33,392 movies. Chapter 3 explains this choice and its limits in detail.
 
 ## 1.3 Research Questions
 
