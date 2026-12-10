@@ -193,6 +193,10 @@ def table_rows(doc, header, rows, widths=None, size=11):
             if i == 0:
                 for r in par.runs:
                     r.bold = True
+            # keep short tables in one piece, and never leave a header row alone at the foot of a page
+            if i < len(rows) and (len(rows) <= 15 or i == 0):
+                for cp in cell.paragraphs:
+                    cp.paragraph_format.keep_with_next = True
     if widths:
         for row in t.rows:
             for j, w in enumerate(widths):
@@ -481,8 +485,24 @@ class Body:
                     add_runs(doc.add_paragraph(), text)
                 para.clear()
 
+        in_code = False
         for line in lines + [""]:
             s = line.strip()
+            if s.startswith("```"):  # fenced code block: one left-aligned monospace paragraph per line
+                flush()
+                in_code = not in_code
+                continue
+            if in_code:
+                p = doc.add_paragraph()
+                p.alignment = WD_ALIGN_PARAGRAPH.LEFT
+                p.paragraph_format.line_spacing = 1.0
+                p.paragraph_format.space_after = Pt(0)
+                p.paragraph_format.left_indent = Inches(0.25)
+                p.paragraph_format.keep_with_next = True
+                r = p.add_run(line.rstrip() or " ")
+                r.font.name = "Courier New"
+                r.font.size = Pt(9)
+                continue
             if s.startswith("<!--") and s != "<!-- pagebreak -->":
                 continue
             if s.startswith("|"):
