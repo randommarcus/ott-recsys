@@ -38,15 +38,15 @@ SERVING_USD_PER_MILLION = 2.90      # precomputed mode, AWS Lambda + DynamoDB (M
 A = {
     "paid_subscriptions": 15e6,     # sized so subscription revenue is about Rs 1,000 crore, the band of ZEE5 and SonyLIV
     "monthly_churn": 0.06,          # base case; sensitivity 0.04 to 0.08
-    "churn_reduction_pp": {"conservative": 0.10, "base": 0.25, "optimistic": 0.50},  # percentage points per month
+    "churn_reduction_pp": {"conservative": 0.05, "base": 0.15, "optimistic": 0.30},  # percentage points per month
     "daily_active_share": 0.40,     # share of paid subscriptions that open the app on a given day
     "home_loads_per_day": 3,
     "usd_inr": 85.0,
-    "other_cloud_inr_per_month": 1.5 * LAKH,   # vector database plan, logging, monitoring, offline retraining compute
-    "build_fte": 3, "build_months": 6,          # two ML engineers and one data engineer
-    "run_fte": 1.5,                              # upkeep, retraining and monitoring after launch
-    "cost_per_fte_month_inr": 2.0 * LAKH,       # average cost to company
-    "experimentation_one_time_inr": 10 * LAKH,  # A/B testing set-up and analysis
+    "other_cloud_inr_per_month": 5 * LAKH,     # production vector database, feature store, logging, monitoring, retraining compute
+    "build_fte": 5, "build_months": 6,          # two ML engineers, a data engineer, a backend engineer, half a product manager and half an analyst
+    "run_fte": 3,                                # upkeep, retraining, monitoring and ongoing experiments after launch
+    "cost_per_fte_month_inr": 3.0 * LAKH,       # average cost to company (about Rs 36 lakh a year)
+    "experimentation_one_time_inr": 50 * LAKH,  # app and UI integration, A/B testing set-up and analysis
     "discount_rate_year": 0.12,
     "horizon_months": 36,
 }
@@ -142,10 +142,10 @@ def chart_cumulative(res):
                 label=f"{name.capitalize()} ({s['churn_reduction_pp']:.2f} pp lower monthly churn)")
     ax.axhline(0, color=GREY, lw=1)
     ax.axvline(A["build_months"] + 0.5, color=GREY, lw=1, ls="--")
-    ax.text(A["build_months"] + 0.8, ax.get_ylim()[1] * 0.92, "system goes live", fontsize=8.5, color="#555555")
+    ax.text(A["build_months"] + 0.8, ax.get_ylim()[1] * 0.25, "system goes live", fontsize=8.5, color="#555555")
     ax.set_xlabel("Month")
     ax.set_ylabel("Cumulative net benefit (Rs crore)")
-    ax.legend(frameon=False, fontsize=8.5, loc="upper left")
+    ax.legend(frameon=False, fontsize=8.5, loc="upper left", bbox_to_anchor=(0.2, 1.0))
     fig.tight_layout()
     fig.savefig(FIG / "chart1_1_cumulative_net.png", dpi=600)
     plt.close(fig)
@@ -154,9 +154,8 @@ def chart_cumulative(res):
 def chart_cost_vs_revenue(res):
     fig, ax = plt.subplots(figsize=(7.5, 2.9))
     items = [("Subscription revenue of Platform X, per year", res["subscription_revenue_inr_per_year"] / CR, GREY),
-             ("Extra revenue, base scenario, year 2", (res["scenarios"]["base"]["three_year_benefit_inr"] - 0) / CR / 2.5, BLUE),
+             ("Extra revenue, base scenario, year 2", 0.0, BLUE),
              ("Recommender cost, year 2 (people and cloud)", (res["costs"]["run_people_inr_per_year"] + 12 * res["costs"]["cloud_inr_per_month"]) / CR, ORANGE)]
-    # year-2 extra revenue computed exactly below (the line above is replaced)
     base = res["scenarios"]["base"]
     items[1] = ("Extra revenue, base scenario, year 2", base["year2_benefit_inr"] / CR, BLUE)
     for i, (label, val, color) in enumerate(items):
@@ -167,9 +166,51 @@ def chart_cost_vs_revenue(res):
     ax.set_yticklabels([x[0] for x in items], fontsize=9)
     ax.invert_yaxis()
     ax.set_xlabel("Rs crore (log scale)")
-    ax.set_xlim(right=items[0][1] * 6)
+    ax.set_xlim(0.5, items[0][1] * 12)
     fig.tight_layout()
     fig.savefig(FIG / "chart1_2_cost_vs_revenue.png", dpi=600)
+    plt.close(fig)
+
+
+RISKS = [  # id, short name, likelihood 1-5, impact 1-5 (scores explained in Table 1.7 of the report)
+    ("R1", "Offline gain not seen online", 4, 4),
+    ("R2", "Privacy and DPDP Act compliance", 3, 5),
+    ("R3", "Popularity bias narrows the catalogue", 3, 3),
+    ("R4", "Cold start for new users and titles", 4, 3),
+    ("R5", "Slow responses at peak load", 3, 3),
+    ("R6", "Model drift as tastes change", 4, 3),
+    ("R7", "Cloud cost overrun", 2, 2),
+    ("R8", "Vendor lock-in", 2, 3),
+    ("R9", "Skills gap or key-person loss", 3, 3),
+    ("R10", "Simulated context taken as real", 3, 2),
+]
+
+
+def figure_risk_heatmap():
+    import numpy as np
+    fig, ax = plt.subplots(figsize=(6.4, 5.0))
+    grid = np.array([[l * i for l in range(1, 6)] for i in range(1, 6)])
+    from matplotlib.colors import ListedColormap, BoundaryNorm
+    cmap = ListedColormap(["#d9ead3", "#fff2cc", "#fce5cd", "#f4cccc"])
+    norm = BoundaryNorm([0, 5, 10, 15, 26], cmap.N)
+    ax.imshow(grid, origin="lower", cmap=cmap, norm=norm, extent=(0.5, 5.5, 0.5, 5.5))
+    cells = {}
+    for rid, _, l, i in RISKS:
+        cells.setdefault((l, i), []).append(rid)
+    for (l, i), ids in cells.items():
+        ax.text(l, i, "\n".join(ids), ha="center", va="center", fontsize=9, fontweight="bold")
+    ax.set_xticks(range(1, 6))
+    ax.set_yticks(range(1, 6))
+    ax.set_xticklabels(["1\nRare", "2\nUnlikely", "3\nPossible", "4\nLikely", "5\nAlmost\ncertain"], fontsize=8.5)
+    ax.set_yticklabels(["1 Minor", "2 Low", "3 Moderate", "4 High", "5 Severe"], fontsize=8.5)
+    ax.set_xlabel("Likelihood")
+    ax.set_ylabel("Impact")
+    for x in np.arange(0.5, 6, 1):
+        ax.axhline(x, color="white", lw=2)
+        ax.axvline(x, color="white", lw=2)
+    ax.spines[:].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(FIG / "fig1_1_risk_heatmap.png", dpi=600)
     plt.close(fig)
 
 
@@ -183,6 +224,7 @@ def main() -> int:
         res["scenarios"][name]["year2_benefit_inr"] = round(sum(benefit[12:24]))
     chart_cumulative(res)
     chart_cost_vs_revenue(res)
+    figure_risk_heatmap()
     (OUT / "business_case.json").write_text(json.dumps(res, indent=1))
     print(json.dumps({k: v for k, v in res.items() if k != "scenarios"}, indent=1))
     for name, s in res["scenarios"].items():
