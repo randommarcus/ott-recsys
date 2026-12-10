@@ -167,3 +167,5 @@ All predicted directions were right. Of the six test-run ranges, three held; of 
 ### C.3 Deployment Check
 
 The AWS deployment handled 400 timed requests, 10 forced cold starts and the demo with zero errors and zero fallbacks from live search to stored candidates. The NumPy tree evaluator matched XGBoost's own predictions on 200,000 real feature rows to within 0.0001 and gave the same top-20 order. After the measurements, every cloud resource was deleted, and a teardown check confirmed that nothing was left running.
+
+**Docker image.** On 10 December 2026, the image was built with Docker 29.5 and started with the data mounted read-only. Its health check passed, and for two sample users its top 18 titles were identical to those of the same code run directly on the laptop. A request with an invalid model returned status 400, the explanation route returned all 37 clues, and the M3b responses carried their SIMULATED labels. The two new-release slots can differ between calls, because UCB breaks ties at random among new titles that have not been shown yet.

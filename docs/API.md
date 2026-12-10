@@ -139,3 +139,7 @@ docker run --rm -p 127.0.0.1:8000:8000 -v "$(pwd)/data:/app/data:ro" ott-recsys-
 
 The image contains code only (Python 3.12, NumPy, pandas, pyarrow). The data folder, produced by the project scripts,
 is mounted read-only. The container runs as an unprivileged user and publishes the port on the host's 127.0.0.1 only.
+
+On Windows with Docker Desktop but without WSL integration, the WSL folder cannot be mounted directly. Copy the files the web
+app reads (`data/processed/ml-25m_u20000_s42/{movies.parquet, links.parquet, serving/, webapp_posters/}` and `data/raw/tmdb/`)
+to a Windows folder with the same layout and mount that folder at `/app/data` instead.
