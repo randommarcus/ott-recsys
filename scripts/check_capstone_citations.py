@@ -39,6 +39,12 @@ def citations():
         text = re.sub(r"<!--.*?-->", "", f.read_text(), flags=re.S)
         for m in re.finditer(NAME + r"(?: et al\.| (?:&|and) [A-Z][A-Za-zÀ-ÿ'\-]+| & EY|, [A-Z][a-z]+(?:,)? (?:and|&) [A-Z][a-z]+|, [A-Z][a-z]+, et al\.)?,? \(?" + YEAR + r"\)?", text):
             found.append((f.name, m.group(1), m.group(2)))
+        # grouped years for one author, e.g. (Amazon Web Services, n.d.-b, n.d.-e) or (Milvus, n.d.-a to n.d.-b)
+        for m in re.finditer(NAME + r", ((?:n\.d\.-[a-z]|\d{4}[a-z]?)(?:(?:, | to )(?:n\.d\.-[a-z]|\d{4}[a-z]?))+)", text):
+            parts = re.split(r", | to ", m.group(2))
+            if " to " in m.group(2) and all(p.startswith("n.d.-") for p in parts):
+                parts = [f"n.d.-{chr(c)}" for c in range(ord(parts[0][-1]), ord(parts[-1][-1]) + 1)]
+            found += [(f.name, m.group(1), y) for y in parts]
     return found
 
 
@@ -52,7 +58,7 @@ def main():
         hit = [kk for kk in keys if kk[1] == year and any(kk[0] == o or kk[0].startswith(o) or o.startswith(kk[0]) for o in options)]
         if hit:
             cited.update(hit)
-        elif name not in ("Chapter", "Table", "Figure", "Chart", "Section", "Act"):
+        elif name not in ("Chapter", "Table", "Figure", "Chart", "Section", "Act", "Toy Story"):
             missing.append((fname, name, year))
     for m in sorted(set(missing)):
         print("NO REFERENCE:", *m)

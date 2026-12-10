@@ -179,6 +179,7 @@ def charts(r, movies, e):
     bins = np.logspace(np.log10(1), np.log10(per_user.max() + 1), 40)
     ax.hist(per_user, bins=bins, color=BLUE)
     ax.set_xscale("log")
+    ax.set_xlim(max(1, per_user.min() * 0.8), per_user.max() * 1.3)
     ax.axvline(per_user.median(), color=ORANGE, lw=1.5)
     ax.text(per_user.median() * 1.1, ax.get_ylim()[1] * 0.85, f"median {per_user.median():.0f}", color=ORANGE, fontsize=9)
     ax.set_xlabel("ratings per user up to March 2017 (log scale)")

@@ -129,6 +129,8 @@ Russo, D. J., Van Roy, B., Kazerouni, A., Osband, I., & Wen, Z. (2018). A tutori
 
 Sadana, M., & Sharma, D. (2021). How over-the-top (OTT) platforms engage young consumers over traditional pay television service? An analysis of changing consumer preferences and gamification. *Young Consumers, 22*(3), 348-367. https://doi.org/10.1108/YC-10-2020-1231
 
+Sarwar, B., Karypis, G., Konstan, J., & Riedl, J. (2001). Item-based collaborative filtering recommendation algorithms. In *Proceedings of the 10th International Conference on World Wide Web* (pp. 285-295). Association for Computing Machinery. https://doi.org/10.1145/371920.372071
+
 Silva, N., Werneck, H., Silva, T., Pereira, A. C., & Rocha, L. (2022). Multi-armed bandits in recommendation systems: A survey of the state-of-the-art and future directions. *Expert Systems with Applications, 197*, Article 116669. https://doi.org/10.1016/j.eswa.2022.116669
 
 Steck, H., Baltrunas, L., Elahi, E., Liang, D., Raimond, Y., & Basilico, J. (2021). Deep learning for recommender systems: A Netflix case study. *AI Magazine, 42*(3), 7-18. https://doi.org/10.1609/aimag.v42i3.18140

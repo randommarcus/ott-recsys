@@ -65,7 +65,21 @@ def fig2_1():
     plt.close(fig)
 
 
-FIGS = {"fig2_1": fig2_1}
+def _reuse(name, out):
+    """Redraw a diagram from the earlier project report (scripts/make_report_figures.py) at 600 dpi, in this report's serif font.
+    Those functions draw only fixed dates, shares and labels taken from committed reports; nothing is recomputed."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import make_report_figures as old
+    plt.rcParams.update({"font.family": "DejaVu Serif"})
+    fig = old.FIGURES[name][0]()
+    fig.savefig(FIG / out, dpi=600)
+    plt.close(fig)
+
+
+FIGS = {"fig2_1": fig2_1,
+        "fig3_1": lambda: _reuse("fig3_1", "fig3_1_splits.png"),
+        "fig3_2": lambda: _reuse("fig4_1", "fig3_2_architecture.png"),
+        "fig3_3": lambda: _reuse("fig4_2", "fig3_3_funnel.png")}
 
 if __name__ == "__main__":
     for name in (sys.argv[1:] or FIGS):
