@@ -2,8 +2,8 @@
   "title": "AI-Driven Hyper-Personalized Recommendation Engine with Real-Time Context",
   "problem_statement": "07",
   "students": [
-    {"name": "Sudarshan R", "enrolment": "92501474025", "honorific": "Mr./Ms."},
-    {"name": "MD Sohail", "enrolment": "92501474017", "honorific": "Mr./Ms."}
+    {"name": "Sudarshan R", "enrolment": "92501474025", "honorific": "Mr."},
+    {"name": "MD Sohail", "enrolment": "92501474017", "honorific": "Mr."}
   ],
   "programme": "MBA (Business Analytics) Semester IV",
   "faculty": "Faculty of Management Studies, Marwadi University",
@@ -11,7 +11,7 @@
   "submission_date": "01/02/2027",
   "declaration_date": "____ / ____ / 2027",
   "ibm_mentor": "Muhammad Deen",
-  "program_coordinator": "Prof. Manoj Kumar Mishra",
+  "program_coordinator": "Prof. Manojkumar Mishra",
   "hod": "Dr. Bhavyarajsinh Jhala",
   "associate_dean": "Dr. Prosenjit Ghosh",
   "footer_left": "Marwadi University, Rajkot"
