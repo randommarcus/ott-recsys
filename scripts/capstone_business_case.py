@@ -147,7 +147,7 @@ def chart_cumulative(res):
     ax.set_ylabel("Cumulative net benefit (Rs crore)")
     ax.legend(frameon=False, fontsize=8.5, loc="upper left", bbox_to_anchor=(0.2, 1.0))
     fig.tight_layout()
-    fig.savefig(FIG / "chart1_1_cumulative_net.png", dpi=600)
+    fig.savefig(FIG / "chart1_2_cumulative_net.png", dpi=600)
     plt.close(fig)
 
 
@@ -168,7 +168,7 @@ def chart_cost_vs_revenue(res):
     ax.set_xlabel("Rs crore (log scale)")
     ax.set_xlim(0.5, items[0][1] * 12)
     fig.tight_layout()
-    fig.savefig(FIG / "chart1_2_cost_vs_revenue.png", dpi=600)
+    fig.savefig(FIG / "chart1_1_cost_vs_revenue.png", dpi=600)
     plt.close(fig)
 
 

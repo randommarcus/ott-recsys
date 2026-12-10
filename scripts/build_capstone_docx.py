@@ -200,6 +200,21 @@ def table_rows(doc, header, rows, widths=None, size=11):
     return t
 
 
+def fixed_layout(table, widths_cm):
+    """Fixed column widths that Word respects (autofit off, grid columns set)."""
+    table.autofit = False
+    tbl_pr = table._tbl.tblPr
+    w = OxmlElement("w:tblW")
+    w.set(qn("w:w"), str(int(sum(widths_cm) / 2.54 * 1440)))
+    w.set(qn("w:type"), "dxa")
+    for old in tbl_pr.findall(qn("w:tblW")):
+        tbl_pr.remove(old)
+    tbl_pr.append(w)
+    grid = table._tbl.tblGrid
+    for gc, wc in zip(grid.findall(qn("w:gridCol")), widths_cm):
+        gc.set(qn("w:w"), str(int(wc / 2.54 * 1440)))
+
+
 # ---------- document setup ----------
 
 def setup(doc):
@@ -365,7 +380,7 @@ def caption_list(doc, heading, caps, kind):
     rows = []
     for i, (k, num, text, bm) in enumerate(items, 1):
         rows.append([str(i), f"{k} {num}  {text}", (lambda par, bm=bm: field(par.add_run(), f"PAGEREF {bm} \\h", "#"))])
-    table_rows(doc, ["Sr. No.", "Particulars", "Page No."], rows, widths=(1.6, 11.6, 2.0))
+    fixed_layout(table_rows(doc, ["Sr. No.", "Particulars", "Page No."], rows, widths=(1.6, 11.6, 2.0)), (1.6, 11.6, 2.0))
 
 
 def abbreviations(doc):
@@ -379,8 +394,8 @@ def abbreviations(doc):
                 if cells[0].lower() != "abbreviation":
                     rows.append(cells[:2])
     rows.sort(key=lambda r: r[0].lower())
-    table_rows(doc, ["Sr. No.", "Abbreviation", "Full form"], [[str(i), a, b] for i, (a, b) in enumerate(rows, 1)],
-               widths=(1.6, 3.8, 9.8))
+    fixed_layout(table_rows(doc, ["Sr. No.", "Abbreviation", "Full form"], [[str(i), a, b] for i, (a, b) in enumerate(rows, 1)],
+                            widths=(1.6, 3.8, 9.8)), (1.6, 3.8, 9.8))
 
 
 # ---------- Markdown body ----------
@@ -410,7 +425,18 @@ class Body:
 
     def md_table(self, rows):
         cells = [[c.strip() for c in r.strip().strip("|").split("|")] for r in rows if not re.match(r"^\s*\|?\s*:?-{3,}", r)]
-        table_rows(self.doc, cells[0], cells[1:], size=10.5)
+        # Full text width; each column gets a share by the average length of its text (bounded), so long text columns get room.
+        ncol = len(cells[0])
+        mins, weights = [], []
+        for j in range(ncol):
+            col = [re.sub(r"[*`]", "", row[j]) for row in cells if j < len(row)]
+            longest = max((len(w) * (0.235 if i == 0 else 0.205) for i, c in enumerate(col) for w in c.split()), default=1.0)
+            mins.append(longest + 0.45)  # the longest word fits on one line (cell padding included)
+            weights.append(sum(len(c) for c in col) / len(col))
+        spare = max(TEXT_WIDTH_CM * 0.995 - sum(mins), 0)
+        widths = [m + spare * w / sum(weights) for m, w in zip(mins, weights)]
+        t = table_rows(self.doc, cells[0], cells[1:], widths=widths, size=10.5)
+        fixed_layout(t, widths)
         p = self.doc.add_paragraph()
         p.paragraph_format.space_after = Pt(0)
         p.paragraph_format.line_spacing = 1.0
