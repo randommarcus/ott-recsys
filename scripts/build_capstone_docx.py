@@ -570,9 +570,12 @@ class Body:
 # ---------- main ----------
 
 def main(argv=None) -> int:
+    global CHAP
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--out", default=str(CAP / "Capstone_Report.docx"))
+    ap.add_argument("--chapters", default=str(CHAP), help="folder of Markdown chapters (default: reports/capstone/chapters)")
     args = ap.parse_args(argv)
+    CHAP = Path(args.chapters).resolve()
     m = json.loads((CAP / "meta.json").read_text())
     main_files = sorted(CHAP.glob("[0-9][0-9]_*.md"))
     front_files = [CHAP / n for n in ("executive_summary.md", "abstract.md") if (CHAP / n).exists()]
