@@ -8,7 +8,7 @@ The audience is far bigger than the paying base. Ormax Media puts India's OTT au
 
 However, growth is slowing. Ormax recorded 10% audience growth in 2025, down from 13% to 14% in the two years before (e4m Staff, 2025a). FICCI and EY (2026) also note that around 71% of subscriptions were bundled with telecom, e-commerce or aggregator plans. A subscriber who got the app free with a phone plan never chose it, so the platform has to earn every hour of viewing after sign-up.
 
-Table 1.1 gives a snapshot of the leading players. The numbers come from different sources and periods, so they show scale rather than an exact ranking.
+Table 1.1 lists the leading players. Each company reports different things for different periods (JioHotstar gives subscribers, Netflix gives revenue), so the table shows scale and should not be read as a ranking.
 
 **Table 1.1** Leading OTT platforms in India: latest reported figures
 
@@ -51,15 +51,15 @@ The first question decides whether the engine is worth building at all. The seco
 
 ## 1.4 Objectives
 
-To answer these questions, we set seven objectives:
+The problem statement fixes most of the technology, so our objectives follow its four components and add three of our own for testing, business value and demonstration. We numbered them so that Chapter 6 can report on each one:
 
-1. Build a candidate generation stage that combines a two-tower model (TensorFlow) with Sentence-BERT embeddings of movie descriptions stored in a Milvus vector database.
-2. Build a ranking stage that uses an XGBoost ranker with an NCF score and context features.
-3. Build a UCB bandit that fills reserved slots on the home screen with new releases.
-4. Evaluate every stage against simple baselines on a time-based split, with predictions written down before the final test, so that the results cannot be tuned after the fact.
-5. Deploy the system on AWS Lambda with DynamoDB and measure its response time and running cost.
-6. Translate the measured results into a business case for an Indian OTT platform.
-7. Build a demonstration web app that shows the recommendations live and explains why each title was picked.
+1. A candidate generation stage, in which a two-tower model written in TensorFlow works alongside Sentence-BERT embeddings of movie descriptions held in a Milvus vector database.
+2. A ranking stage, in which XGBoost orders the candidates using an NCF score and context features.
+3. A UCB bandit that decides which new releases get the reserved slots on the home screen.
+4. A fair test of every stage: simple baselines, a time-based split, and predictions written down before the final run, so that nobody (including us) could tune the results after seeing them.
+5. A deployment on AWS Lambda with DynamoDB, with its response time and running cost measured.
+6. A business case for an Indian OTT platform built on those measured numbers.
+7. A web app that shows the recommendations live and explains, title by title, why each one was picked.
 
 ## 1.5 Key performance indicators
 
@@ -138,13 +138,13 @@ We could not find an audited churn figure for Indian OTT platforms, so we assume
 
 The benefits start only after the six-month build. From then on, Platform X keeps slightly more subscribers each month, and the gap grows over time because the retained subscribers keep paying. We count subscription revenue only. Extra advertising revenue from more viewing would be an additional upside, and we leave it out.
 
-Chart 1.1 sets the yearly cost of the recommender against the extra revenue in the base scenario and against Platform X's total subscription revenue.
+Chart 1.1 puts three yearly amounts side by side for year 2: what the recommender costs, what it adds in the base scenario, and Platform X's total subscription revenue.
 
 ![Chart 1.1 Annual cost of the recommender against extra revenue (base scenario) and total subscription revenue, year 2](../figures/chart1_1_cost_vs_revenue.png)
 
 *Source: Authors' calculation. The scale is logarithmic, so each step on the axis is ten times the previous one.*
 
-The recommender costs about ₹1.9 crore a year to run, whereas Platform X earns about ₹1,028 crore a year from subscriptions. The recommender pays for itself if it protects even a tiny share of that revenue.
+Running the recommender costs about ₹1.9 crore a year. Platform X takes in about ₹1,028 crore a year from subscriptions, so protecting about a fifth of one percent of that revenue would cover the cost.
 
 ## 1.8 Return on investment projection
 
@@ -206,10 +206,4 @@ Two risks sit in the red zone. The whole business case rests on R1, so we treat 
 
 ## 1.10 Structure of the report
 
-The rest of this report is organised as follows:
-
-- Chapter 2 reviews the research on recommender systems, from collaborative filtering to deep learning, context, bandits and serving, and identifies the gap this project addresses.
-- Chapter 3 describes the data, the preprocessing, the exploratory analysis, the architecture, the models and the validation plan.
-- Chapter 4 presents the results against the baselines, maps them to the KPIs above, and explains how the system justifies each recommendation.
-- Chapter 5 discusses what the results mean for a real Indian OTT platform and how a rollout would work.
-- Chapter 6 answers the research questions, gives our recommendations and lists the limitations and future scope.
+Chapter 2 covers the research we drew on, starting with collaborative filtering and moving through deep learning, context, bandits and serving, and it ends with the gap this project tries to fill. Chapter 3 is the longest. It covers the MovieLens and TMDB data, what the exploratory analysis told us, and how each model was built and tested. Chapter 4 gives the results, including the predictions whose size we got wrong, and maps them back to the KPIs in Table 1.2. Chapter 5 turns those results into advice for an Indian platform, with a rollout plan and an A/B test design. Chapter 6 answers the three research questions and lists what this study could not show.

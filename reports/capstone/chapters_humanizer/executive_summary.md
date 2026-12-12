@@ -6,13 +6,7 @@ We built a working engine in four parts. A two-tower neural network in TensorFlo
 
 We used a 20,000-user sample of MovieLens 25M (3.1 million ratings) with descriptions from TMDB. We split the data by time and compared every model with tuned simple baselines. We wrote down five headline predictions before opening the test data, and ran the test exactly once.
 
-The main results were these:
-
-- The learned ranker improved the quality of the top 10 by about 18% and raised the share of a user's future likes on the first screen from 18.8% to 21.0%.
-- The two-tower model found 58.5% of future likes in its top 200, against 53.8% for item-based nearest neighbours, and reached twice as much of the catalogue.
-- Real-time context added less than 1% on this data.
-- In simulation, a tuned UCB bandit captured 94% of the possible gain from promoting new releases, against 43% for the textbook version.
-- A warm request took 91 ms on AWS Lambda. Serving cost about ₹269 per million requests, or about ₹1.45 lakh a month for a platform with 1.5 crore subscriptions.
+The learned ranker gave the biggest gain. It improved the quality of the top 10 by about 18%, and the share of a user's future likes on the first screen went from 18.8% to 21.0%. For finding candidates, the two-tower model beat item-based nearest neighbours (58.5% of future likes in the top 200, against 53.8%) and reached twice as much of the catalogue. Real-time context barely mattered on this data, adding less than 1%. In simulation, a tuned UCB bandit captured 94% of the possible gain from promoting new releases, while the textbook version managed 43%. On AWS Lambda, a warm request took 91 ms, and serving cost about ₹269 per million requests, or about ₹1.45 lakh a month for a platform with 1.5 crore subscriptions.
 
 For an illustrative Indian platform with 1.5 crore subscriptions, the system costs about ₹6 crore over three years. It breaks even if it cuts monthly churn by 0.025 percentage points. In the base scenario (a cut of 0.15 points), the three-year return is about 500% and payback comes in month 12. These returns depend on an assumed churn effect, which only a live test can confirm.
 

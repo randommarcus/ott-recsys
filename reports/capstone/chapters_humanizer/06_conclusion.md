@@ -1,6 +1,6 @@
 # Chapter 6: Conclusion and future scope
 
-We set out to build the hyper-personalised recommendation engine described in IBM Problem Statement 07 and to judge it the way a business would: against simple alternatives, on future data, with its cost and speed measured.
+IBM Problem Statement 07 asked for a hyper-personalised recommendation engine. We built one and judged it as a business would, comparing it with simpler alternatives, testing it on data from a later period and timing and costing it on AWS.
 
 ## 6.1 Answers to the research questions
 
@@ -77,4 +77,4 @@ Several extensions follow from this work.
 
 ## 6.7 Closing remarks
 
-The building blocks of a modern recommender are well known, but open, end-to-end examples of what they deliver together, what they cost and where they fall short are rare. In our example, the engine works, it is cheap to run, and its main gain comes from a learned ranker that any platform can build from data it already has. Whether that gain keeps subscribers from leaving is a question only a live test can answer, and we have set out how to ask it.
+Most of the parts in this engine come from published research, some of it more than ten years old. Putting them together, testing them honestly and pricing them was the harder job. The engine works, and serving a million home screens costs about ₹269. Its biggest gain comes from a learned ranker that needs no data a platform does not already collect. Whether that gain keeps subscribers from leaving is a question only a live test can answer, and we have set out how to ask it.

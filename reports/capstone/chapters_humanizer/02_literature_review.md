@@ -44,7 +44,7 @@ We used a two-tower model, written in TensorFlow, as our main candidate generato
 
 ### 2.3.2 Neural collaborative filtering
 
-He et al. (2017) proposed Neural Collaborative Filtering (NCF). Instead of a fixed dot product, NCF passes the user and item vectors through a neural network that can learn more complex interactions. The paper combined a generalised matrix factorization part with a multi-layer network and reported gains on two public datasets, one of them MovieLens.
+Matrix factorization scores a user and a title with a plain dot product. He et al. (2017) asked whether a neural network could learn a better scoring rule, and their answer was Neural Collaborative Filtering (NCF). Their NeuMF model runs a generalised matrix factorization part next to a multi-layer network and joins the two at the end. They reported gains on two public datasets, MovieLens among them.
 
 As noted above, Rendle et al. (2020) questioned whether NCF beats a tuned dot product. We therefore used NCF's score as one input to the ranker and let the ranker decide how much weight it deserves, a choice that paid off in our results (Chapter 4).
 

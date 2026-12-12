@@ -86,7 +86,7 @@ We kept the preparation steps short and reproducible. Each step is a script in t
 
 ## 3.5 Exploratory data analysis
 
-We studied the data before building anything. To keep this analysis from shaping any modelling choice unfairly, the charts in this section use only the development portion of the data: the 2,636,627 ratings given up to 28 March 2017 (85% of the sample). The final test period was never opened for this purpose.
+Before building anything, we looked at the data. The charts here use only ratings given up to 28 March 2017, which is 2,636,627 ratings or 85% of the sample. Using later ratings would have let the test period shape our modelling choices, so we left it closed.
 
 ### 3.5.1 Activity over time
 
@@ -106,7 +106,7 @@ A platform's own data has the same problem. Marketing pushes, big launches and a
 
 *Source: Computed by the authors from MovieLens 25M.*
 
-Chart 3.2 shows that 4 stars is the most common rating, followed by 3 stars. The average rating is 3.53. Whole-star ratings are far more common than half-stars. When we draw the like line at 4 stars, 49.9% of the ratings count as likes, which gives the models a balanced target.
+Four stars is the most common rating in Chart 3.2, with 3 stars next, and people rarely use the half-stars. The mean is 3.53. With the like line at 4 stars, 49.9% of ratings count as likes, so the models learn from an almost even split.
 
 Viewers tend to rate generously, so a simple average rating says little; the useful signal is how a title compares with others the same person has seen. This supports a ranking approach (which title should come first for this person?) over predicting the exact star rating.
 
@@ -128,7 +128,7 @@ This is the long tail that Fleder and Hosanagar (2009) warned about. An OTT plat
 
 *Source: Computed by the authors from MovieLens 25M.*
 
-Chart 3.4 uses a log scale, because the spread is huge. The median user gave 69 ratings in the development period, but the top 10% of users gave 46% of all ratings, and one user gave 7,488. Tastes differ widely too: one user in ten likes fewer than 29% of the movies they rate, while another one in ten likes more than 81%.
+The spread is so wide that Chart 3.4 needs a log scale. The median user gave 69 ratings in the development period, and one user gave 7,488. The top 10% of users account for 46% of all ratings. Users also differ in how easily they are pleased: one in ten likes fewer than 29% of what they rate, and at the other end, one in ten likes more than 81%.
 
 If a model treats every rating equally, a few heavy users dominate what it learns. We average results over users so that each subscriber counts once, in the way a platform counts its customers.
 

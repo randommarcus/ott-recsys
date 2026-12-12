@@ -1,6 +1,6 @@
 # Chapter 5: Real-world implications of results
 
-The results in Chapter 4 are offline numbers on MovieLens. A platform manager would rightly ask what they mean for viewing hours, subscriber churn and rupees. We cannot answer that directly without a live test, but the results do point to clear priorities, and the serving measurements give real cost figures.
+Chapter 4 measured likes on MovieLens. A platform manager cares about viewing hours, churn and rupees, and none of those can be measured without a live test. Two things carry over anyway: the ranking of priorities, which the offline results make fairly clear, and the serving costs, which come from timings on real AWS infrastructure.
 
 ## 5.1 What the results mean for an Indian OTT platform
 

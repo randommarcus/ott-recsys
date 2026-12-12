@@ -1,6 +1,6 @@
 # Chapter 4: Results and discussion
 
-Only the five pre-registered results (P1 to P5) count as findings. The test run produced many other numbers, and some of their differences will look significant purely by chance when so many are computed at once, so we treat those only as supporting evidence.
+We count only the five pre-registered results (P1 to P5) as findings. The test run printed many other comparisons, and with that many, a few will clear the 95% bar by luck alone. Those extra numbers appear below as supporting evidence.
 
 ## 4.1 Headline results
 
