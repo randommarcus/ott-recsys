@@ -1,46 +1,42 @@
 # Chapter 5: Real-World Implications of Results
 
-The results in Chapter 4 are offline numbers on MovieLens. A platform manager would rightly ask what they mean for viewing hours, subscriber churn and rupees. We cannot answer that directly without a live test. However, the results do point to clear priorities, and the serving measurements give real cost figures. This chapter turns them into practical guidance for an Indian OTT platform.
+The results in Chapter 4 are offline numbers on MovieLens. A platform manager would rightly ask what they mean for viewing hours, subscriber churn and rupees. We cannot answer that directly without a live test, but the results do point to clear priorities, and the serving measurements give real cost figures. This chapter turns both into practical guidance for an Indian OTT platform.
 
 ## 5.1 What the Results Mean for an Indian OTT Platform
 
 The Indian market has three features that shape how these results apply.
 
-**Scale with thin margins.** India has about 60 crore OTT users and nearly 15 crore active paid subscriptions (e4m Staff, 2025a), and the largest service reports about 280 million paying subscribers (Business Standard, 2025). Yet average revenue per user is low, and most broadcaster-owned services are still loss-making (Gupta, 2025). Hence, any recommender must be cheap to run per request. Our measured cost of about ₹269 per million requests shows that serving is not the barrier. Even at the scale of Platform X (540 million requests a month), it costs about ₹1.45 lakh a month.
+The first is scale with thin margins. India has about 60 crore OTT users and nearly 15 crore active paid subscriptions (e4m Staff, 2025a), and the largest service reports about 280 million paying subscribers (Business Standard, 2025). Yet average revenue per user is low, and most broadcaster-owned services are still loss-making (Gupta, 2025), so any recommender must be cheap to run per request. At our measured cost of about ₹269 per million requests, serving even the 540 million monthly requests of Platform X comes to about ₹1.45 lakh a month.
 
-**Many languages and a fast-growing TV audience.** Indian platforms run catalogues in many languages; ZEE5, for example, offers content in 12 (e4m Staff, 2025b). Connected TV viewing grew by 87% in a year to 129.2 million users (e4m Staff, 2025a). Two of our design choices matter here. First, the content lane works from text descriptions, so it can place a new regional title that has no ratings yet, provided the description is good. Sentence models that handle Indian languages would be needed for that. Second, the device context showed little value in our data, but our data has no real device. A shared family TV and a personal phone are exactly the case where device may matter, so it should be tested with real logs before anyone dismisses it.
+The second is the mix of many languages and a fast-growing TV audience. Indian platforms run catalogues in many languages; ZEE5, for example, offers content in 12 (e4m Staff, 2025b). Connected TV viewing grew by 87% in a year to 129.2 million users (e4m Staff, 2025a). Two of our design choices apply here. The content lane works from text descriptions, so it can place a new regional title that has no ratings yet, provided the description is good and the sentence model handles Indian languages. Device context showed little value in our data, but our data has no real device. A shared family TV and a personal phone are the case where device may matter most, so it should be tested with real logs before anyone dismisses it.
 
-**Expensive content that needs an audience.** Content is the largest cost for any OTT platform. Our exploratory analysis showed that new titles get only about 13% of attention, and that a model trained on history buries them. The reserved shelf with a bandit gives a platform a controlled way to find an audience for new titles at a known cost.
+The third is expensive content that needs an audience. Content is the largest cost for any OTT platform. Our exploratory analysis showed that new titles get only about 13% of attention, and that a model trained on history buries them. The reserved shelf with a bandit gives a platform a controlled way to find an audience for new titles at a known cost.
 
 ## 5.2 Where the Value Comes From
 
 ### 5.2.1 The Ranker Comes First
 
-The single biggest gain came from the learned ranker: about 18% better ordering of the top 10, and a rise from 18.8% to 21.0% in the share of a user's future likes that land on the first screen. In business terms, more of the titles a person will actually enjoy appear where they look first. Gomez-Uribe and Hunt (2015) tie this kind of improvement to fewer cancellations at Netflix, and that is the mechanism we would expect in India too: a viewer who finds something good quickly is less likely to leave.
+The single biggest gain came from the learned ranker: about 18% better ordering of the top 10, and a rise from 18.8% to 21.0% in the share of a user's future likes that land on the first screen. For the viewer, more of the titles they will enjoy appear where they look first. Gomez-Uribe and Hunt (2015) tie this kind of improvement to fewer cancellations at Netflix, and we would expect the same mechanism in India, since a viewer who finds something good quickly is less likely to leave.
 
-Interestingly, the gain did not come from new data. Every input to the ranker was already available to the two-tower model or to NCF. For a platform, that is good news. A learned ranker is a modelling investment, not a data-collection programme.
+Every input to the ranker was already available to the two-tower model or to NCF, so the gain needed no new data. For a platform, a learned ranker is therefore a modelling investment that can start without a new data-collection programme.
 
 ### 5.2.2 Test Context Before Paying for It
 
-The problem statement put real-time context at the centre. On our data, context added less than 1%, and time of day on its own made the result slightly worse. We would not conclude that context is useless for Indian OTT, because MovieLens has UTC timestamps and rating sprees, not local evenings and viewing sessions. However, the synthetic test showed that even a strong planted device effect moves the offline metric only a little.
+The problem statement put real-time context at the centre. On our data, context added less than 1%, and time of day on its own made the result slightly worse. That does not settle the question for Indian OTT, because MovieLens has UTC timestamps and rating sprees in place of local evenings and viewing sessions. Still, the synthetic test showed that even a strong planted device effect moves the offline metric only a little.
 
-Hence, our advice is to treat context as a cheap hypothesis, not as a feature to build first:
-
-- log real local time, device type and play sessions properly;
-- add those inputs to the ranker, which already supports them;
-- keep them only if a live test shows a gain.
+Our advice is to treat context as a cheap hypothesis to test. A platform can log real local time, device type and play sessions, add those inputs to the ranker (which already supports them) and keep them only if a live test shows a gain.
 
 ### 5.2.3 Promoting New Releases Has a Price Worth Paying
 
-Reserving the last two of 20 slots left the top 10 untouched and lowered the share of future likes on screen by 1.4 percentage points. In return, new titles reach viewers at all: without the shelf, none of them reached the ranker's top 20 in our validation runs. With it, tuned UCB captured 94% of the possible gain over random selection (SIMULATION, NOT AN A/B TEST).
+Reserving the last two of 20 slots left the top 10 untouched and lowered the share of future likes on screen by 1.4 percentage points. In return, new titles reach viewers. Without the shelf, none of them reached the ranker's top 20 in our validation runs. With it, tuned UCB captured 94% of the possible gain over random selection (SIMULATION, NOT AN A/B TEST).
 
-The choice of bandit is a business decision as much as a technical one. Tuned UCB earned the most but concentrated impressions on a few titles. Thompson sampling earned about 4% less but spread exposure more evenly. A platform that mainly wants viewing should prefer tuned UCB. A platform with visibility commitments to producers or content partners may prefer Thompson sampling, or tuned UCB with a minimum number of impressions per title.
+Choosing the bandit is also a business decision. Tuned UCB earned the most but concentrated impressions on a few titles. Thompson sampling earned about 4% less but spread exposure more evenly. A platform that mainly wants viewing should prefer tuned UCB, while one with visibility commitments to producers or content partners may prefer Thompson sampling, or tuned UCB with a minimum number of impressions per title.
 
 ### 5.2.4 Fix Speed Before Scaling
 
-The ranker takes about 85% of the server time. Two cheap steps should help: giving the function 1,769 MB of memory, which AWS ties to one full processor core (Amazon Web Services, n.d.-e), and testing a ranker with fewer trees. The other priority is the cold start. A user who hits a freshly started function waits more than two seconds. Loading the data during start-up, rather than on the first request, is the first fix to try. Keeping instances warm all the time works too, but it costs money around the clock.
+The ranker takes about 85% of the server time. Two cheap steps should help: giving the function 1,769 MB of memory, which AWS ties to one full processor core (Amazon Web Services, n.d.-e), and testing a ranker with fewer trees. The other priority is the cold start: a user who hits a freshly started function waits more than two seconds. The first fix to try is loading the data during start-up instead of on the first request. Keeping instances warm all the time also works, but it costs money around the clock.
 
-**Precomputed or live?** Precomputed candidates are exact, faster and cheaper. Live search adds about 31 ms and returns about 93% of the same top 18, but it reflects catalogue changes at once. A practical design serves precomputed candidates by default and uses live search only where freshness matters, such as a "New this week" row.
+Precomputed candidates are exact, faster and cheaper. Live search adds about 31 ms and returns about 93% of the same top 18, but it reflects catalogue changes at once. A practical design serves precomputed candidates by default and uses live search only where freshness matters, such as a "New this week" row.
 
 ## 5.3 Implications for Each Team
 
@@ -89,7 +85,7 @@ Before any rollout, the system should go through an A/B test, where a random sha
 
 *Source: Prepared by the authors.*
 
-**Why viewing hours, not churn, is the primary metric.** Churn is the KPI that drives the ROI in Chapter 1, but it is very hard to measure directly. Table 5.4 shows how many subscribers each group would need to detect a given cut in monthly churn from 6%, with the usual settings of 95% confidence and 80% power.
+We chose viewing hours as the primary metric because churn, the KPI that drives the ROI in Chapter 1, is very hard to measure directly. Table 5.4 shows how many subscribers each group would need to detect a given cut in monthly churn from 6%, with the usual settings of 95% confidence and 80% power.
 
 **Table 5.4** Subscribers needed per group to detect a cut in monthly churn from 6%
 
@@ -102,7 +98,7 @@ Before any rollout, the system should go through an A/B test, where a random sha
 
 *Source: Computed by the authors with the standard two-proportion sample-size formula.*
 
-The table makes an important business point. Platform X has 1.5 crore subscriptions, so it cannot even form two groups large enough to detect a break-even effect in one month. The base and optimistic scenarios, however, are testable. Hence, a sensible plan is to make viewing hours the primary metric, which responds faster and with less noise, and to keep a small long-term holdout group (for example, 5% of users) on the old system for several months to track retention. A clear rise in viewing, together with no fall in retention, would be enough to justify the rollout. A proven cut in churn of the base size would confirm the business case.
+Platform X has 1.5 crore subscriptions, so it cannot even form two groups large enough to detect a break-even effect in one month, although the base and optimistic scenarios are testable. A sensible plan is to make viewing hours the primary metric, which responds faster and with less noise, and to keep a small long-term holdout group (for example, 5% of users) on the old system for several months to track retention. A clear rise in viewing, together with no fall in retention, would be enough to justify the rollout. A proven cut in churn of the base size would confirm the business case.
 
 The bandit needs the live test most of all. Its numbers in this report come from a simulation, and its real value depends on how often people click a new title, which the simulation does not model.
 
@@ -124,25 +120,25 @@ Cloud providers offer managed recommendation services, and for a platform withou
 
 *Source: Prepared by the authors.*
 
-For a large Indian platform, where recommendation drives what most viewers see, building in-house makes sense, and this project shows that it need not be expensive to run. The hard part is the people and the discipline of evaluation, not the servers. A smaller regional platform may be better served by starting with a managed service and moving in-house later.
+For a large Indian platform, where recommendation drives what most viewers see, building in-house makes sense, and this project shows that it need not be expensive to run. Most of the effort goes into hiring the people and keeping the evaluation disciplined. A smaller regional platform may be better served by starting with a managed service and moving in-house later.
 
 ## 5.7 Risks Revisited
 
 Chapter 1 scored ten risks before the work began. The results change how some of them look.
 
-- **R1, offline gains not appearing live,** remains the top risk. Our results make the case for testing stronger, but they cannot remove the risk. Section 5.5 shows that even the test itself needs careful design.
-- **R4, cold start,** is reduced. The content lane and the bandit both worked in our tests.
-- **R5, slow responses at peak load,** looks smaller for warm requests (91 ms) but larger for cold ones (over two seconds). The fixes in Section 5.2.4 address it.
-- **R3, popularity bias,** is partly addressed. The two-tower model reaches about twice as much of the catalogue as item-kNN, but tuned UCB concentrates new-release exposure. A coverage guardrail is needed.
-- **R7, cloud cost overrun,** is confirmed as low. Serving is a small share of total cost.
-- **R10, the simulated device being taken as evidence,** is managed by labelling every simulated element, in the report and in the web app.
+- R1, offline gains not appearing live, remains the top risk. Our results strengthen the case for testing but cannot remove the risk. Section 5.5 shows that even the test itself needs careful design.
+- R4, cold start, is reduced. The content lane and the bandit both worked in our tests.
+- R5, slow responses at peak load, looks smaller for warm requests (91 ms) but larger for cold ones (over two seconds). The fixes in Section 5.2.4 address it.
+- R3, popularity bias, is partly addressed. The two-tower model reaches about twice as much of the catalogue as item-kNN, but tuned UCB concentrates new-release exposure. A coverage guardrail is needed.
+- R7, cloud cost overrun, is confirmed as low, since serving is a small share of total cost.
+- R10, the simulated device being taken as evidence, is managed by labelling every simulated element, in the report and in the web app.
 
 ## 5.8 Summary of Recommendations
 
 If we were advising an Indian OTT platform on the basis of this work, we would recommend the following:
 
-1. **Invest first in a two-stage system with a learned ranker.** It gave the largest and most reliable gain, using data the platform already has.
-2. **Test context before building around it.** Log real local time, device and sessions, and let a live test decide.
-3. **Reserve the last two slots of the first screen for new releases**, filled by a tuned bandit, and choose between tuned UCB and Thompson sampling based on how much even exposure matters to the business.
-4. **Serve precomputed recommendations by default**, add live vector search where freshness matters, and fix the ranker's speed and the cold start before scaling up.
-5. **Prove it online.** Run an A/B test with viewing hours as the primary metric, clear guardrails and a long-term holdout for retention, before a full rollout.
+1. Invest first in a two-stage system with a learned ranker. It gave the largest and most reliable gain, using data the platform already has.
+2. Test context before building around it: log real local time, device and sessions, and let a live test decide.
+3. Reserve the last two slots of the first screen for new releases, filled by a tuned bandit, and choose between tuned UCB and Thompson sampling based on how much even exposure matters to the business.
+4. Serve precomputed recommendations by default, add live vector search where freshness matters, and fix the ranker's speed and the cold start before scaling up.
+5. Run an A/B test with viewing hours as the primary metric, clear guardrails and a long-term holdout for retention, before a full rollout.

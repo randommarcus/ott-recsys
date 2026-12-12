@@ -4,9 +4,9 @@
 
 Indians now watch more video on phones and smart TVs than ever before. As per the FICCI-EY Media and Entertainment report released in March 2026, digital media crossed ₹1,00,000 crore in 2025 and became the largest segment of the ₹2,78,000 crore Indian media and entertainment industry, overtaking television for the first time (FICCI & EY, 2026). In the same year, 143 million households paid for 216 million video OTT subscriptions, and video subscription revenue grew 61% to reach ₹148 billion.
 
-The audience is far bigger than the paying base. Ormax Media puts India's OTT audience at 601.2 million people in 2025, which is 41.1% of the population (e4m Staff, 2025a). Of these, active paid subscriptions stood at 148.2 million, including those that come through telecom bundles and aggregators. Interestingly, the same report found that the number of people streaming on a connected TV grew 87% in one year to 129.2 million. In other words, India is no longer only a phone-first market. Long-form viewing on the big screen is growing too.
+The audience is far bigger than the paying base. Ormax Media puts India's OTT audience at 601.2 million people in 2025, which is 41.1% of the population (e4m Staff, 2025a). Of these, active paid subscriptions stood at 148.2 million, including those that come through telecom bundles and aggregators. The same report found that the number of people streaming on a connected TV grew 87% in one year to 129.2 million, so long-form viewing on the big screen is now growing alongside the phone.
 
-However, growth is slowing. Ormax recorded 10% audience growth in 2025, down from 13% to 14% in the two years before (e4m Staff, 2025a). FICCI and EY (2026) also note that around 71% of subscriptions were bundled with telecom, e-commerce or aggregator plans. This matters for a platform. A subscriber who got the app free with a phone plan has not chosen it, so the platform has to earn every hour of viewing after sign-up.
+However, growth is slowing. Ormax recorded 10% audience growth in 2025, down from 13% to 14% in the two years before (e4m Staff, 2025a). FICCI and EY (2026) also note that around 71% of subscriptions were bundled with telecom, e-commerce or aggregator plans. A subscriber who got the app free with a phone plan never chose it, so the platform has to earn every hour of viewing after sign-up.
 
 Table 1.1 gives a snapshot of the leading players. The numbers come from different sources and periods, so they show scale rather than an exact ranking.
 
@@ -23,25 +23,21 @@ Table 1.1 gives a snapshot of the leading players. The numbers come from differe
 
 *Source: Compiled by the authors from the sources listed. FY = Indian financial year ending 31 March.*
 
-Two things stand out in this table. First, the market is crowded. A household that already pays for two services thinks twice before keeping a third. Second, apart from Netflix, most platforms are still chasing profits. ZEE5 halved its loss in FY25, but a loss of ₹548 crore is still a loss (e4m Staff, 2025b). Gupta (2025) adds that most broadcaster-owned OTT platforms continue to operate at a loss, with sports rights adding to the burn. Hence, any lever that keeps subscribers paying for longer without adding much cost deserves attention. Recommendations are one such lever.
+The market is crowded, and a household that already pays for two services thinks twice before keeping a third. Apart from Netflix, most platforms are also still chasing profits. ZEE5 halved its loss in FY25, yet it still lost ₹548 crore (e4m Staff, 2025b), and Gupta (2025) adds that most broadcaster-owned OTT platforms continue to operate at a loss, with sports rights adding to the burn. Any lever that keeps subscribers paying for longer without adding much cost therefore deserves attention, and recommendations are one such lever.
 
 ## 1.2 The Business Problem: Too Many Titles, Too Little Attention
 
 A large OTT library is both an asset and a problem. ZEE5 alone reports over 1.35 lakh hours of content, with more than 4,000 films and 1,800 TV shows in 12 Indian languages (e4m Staff, 2025b). Nobody can browse a catalogue like that. A viewer opens the app, looks at the first screen, and either finds something or leaves.
 
-Research on consumer choice explains why this matters. A meta-analysis by Chernev et al. (2015) found that a larger set of options can lower satisfaction and the chance of choosing anything at all, especially when people lack clear preferences or the options are hard to compare. On a streaming app, that shows up as endless scrolling followed by closing the app.
+A meta-analysis by Chernev et al. (2015) found that a larger set of options can lower satisfaction and the chance of choosing anything at all, especially when people lack clear preferences or the options are hard to compare. On a streaming app, that shows up as endless scrolling followed by closing the app.
 
 Netflix has described the business side of this problem openly. Gomez-Uribe and Hunt (2015) reported that a member typically loses interest after 60 to 90 seconds of browsing, having looked at 10 to 20 titles. They also reported that recommendations drive about 80% of the hours streamed on Netflix, and estimated that personalisation and recommendations together save the company more than US$1 billion a year by reducing cancellations.
 
-Indian platforms face the same problem with a few extra twists:
+Indian platforms face the same problem with a few extra twists. Catalogues run across many languages, and a viewer in Tamil Nadu and a viewer in Punjab may share a phone plan bundle but not a single favourite show. New releases arrive every week, because platforms spend heavily on originals and film rights, and a new title with no viewing history is hard for a typical recommender to place (the cold-start problem). Context also shifts during the day. The same person may watch a short episode on the phone during the commute and a film on the TV at night, and with connected TV viewing growing 87% in a year (e4m Staff, 2025a), device and time of day could matter more than before.
 
-- **Many languages.** A viewer in Tamil Nadu and a viewer in Punjab may share a phone plan bundle but not a single favourite show.
-- **New releases every week.** Platforms spend heavily on originals and film rights. A new title with no viewing history is hard for a typical recommender to place, which is called the cold-start problem.
-- **Changing context.** The same person may watch a short episode on the phone during the commute and a film on the TV at night. With connected TV viewing growing 87% in a year (e4m Staff, 2025a), the device and time of day could matter more than before.
+The problem statement given to us by IBM asks for an "AI-driven hyper-personalized recommendation engine with real-time context". In practice, the goal is to show each viewer, at each visit, the few titles that person is most likely to enjoy, while also giving new releases a fair chance to be seen.
 
-The problem statement given to us by IBM asks for an "AI-driven hyper-personalized recommendation engine with real-time context". Simply put, the goal is to show each viewer, at each visit, the few titles that person is most likely to enjoy, while also giving new releases a fair chance to be seen.
-
-Unfortunately, we had no access to the private viewing logs of any Indian platform. Hence, we built and tested the engine on MovieLens 25M, a public dataset of 25 million movie ratings from the GroupLens research lab (Harper & Konstan, 2015), with movie descriptions from The Movie Database (The Movie Database, n.d.). We used a sample of 20,000 users, holding 3,101,914 ratings on 33,392 movies. Chapter 3 explains this choice and its limits in detail.
+Unfortunately, we had no access to the private viewing logs of any Indian platform. Instead, we built and tested the engine on MovieLens 25M, a public dataset of 25 million movie ratings from the GroupLens research lab (Harper & Konstan, 2015), with movie descriptions from The Movie Database (The Movie Database, n.d.). We used a sample of 20,000 users, holding 3,101,914 ratings on 33,392 movies. Chapter 3 explains this choice and its limits in detail.
 
 ## 1.3 Research Questions
 
@@ -51,7 +47,7 @@ We framed three research questions. Each one maps to a part of the problem state
 2. **RQ2. Context.** Does real-time context (hour of the day, day of the week, session length and a simulated device) add measurable accuracy over a ranker that knows only the user's history?
 3. **RQ3. New releases and serving.** Can a UCB multi-armed bandit promote new releases at an acceptable cost to relevance, and can the full system answer requests in an interactive time at a low cost per request?
 
-RQ1 asks whether the engine is worth building at all. RQ2 asks whether the "real-time context" part of the brief earns its place. RQ3 asks whether the engine can serve the business goals around new content and run cheaply in production.
+The first question decides whether the engine is worth building at all. The second tests whether the "real-time context" part of the brief earns its place, and the third covers the business goals around new content and the cost of running the engine in production.
 
 ## 1.4 Objectives
 
@@ -83,7 +79,7 @@ A recommender cannot be judged by one number. A platform cares about viewing, re
 
 *Source: Prepared by the authors. NDCG = Normalized Discounted Cumulative Gain; kNN = k-nearest neighbours.*
 
-Retention is the KPI that matters most for revenue, and it is also the one we cannot measure. MovieLens records ratings, not cancellations. Jannach and Jugovac (2019) reviewed the evidence on the business value of recommenders and warn that offline accuracy gains do not always turn into business gains. We take that warning seriously. Hence, the business case below treats the retention effect as an assumption with a range, not as a result.
+Retention is the KPI that matters most for revenue, and it is also the one we cannot measure. MovieLens records ratings, not cancellations. Jannach and Jugovac (2019) reviewed the evidence on the business value of recommenders and warn that offline accuracy gains do not always turn into business gains. For that reason, the business case below treats the retention effect as an assumption with a range.
 
 ## 1.6 Scope of the Study
 
@@ -132,19 +128,13 @@ Table 1.4 lists the costs of building and running the recommender for three year
 
 *Source: Authors' calculation in `scripts/capstone_business_case.py`. Items marked "assumption" are not measured values.*
 
-Interestingly, serving the recommendations is the smallest cost. Even 540 million requests a month cost only about ₹1.45 lakh on AWS Lambda. The money goes into people, not servers.
+Serving the recommendations is the smallest cost: even 540 million requests a month come to only about ₹1.45 lakh on AWS Lambda. Most of the budget goes on the people who build and run the system.
 
 ### 1.7.3 Benefits
 
 The benefit we count is retention. If better recommendations help viewers find something to watch, fewer of them cancel. We modelled this as a small drop in the monthly churn rate, the share of subscribers who leave each month.
 
-We could not find an audited churn figure for Indian OTT platforms, so we assumed a monthly churn of 6% for Platform X and tested 4% and 8% as well. We then looked at three scenarios for how much the recommender lowers churn:
-
-- **Conservative:** 0.05 percentage points (churn falls from 6.00% to 5.95% a month).
-- **Base:** 0.15 percentage points.
-- **Optimistic:** 0.30 percentage points.
-
-These are deliberately small. For comparison, Netflix attributes more than US$1 billion a year in saved revenue to its recommender (Gomez-Uribe & Hunt, 2015). We do not assume anything close to that.
+We could not find an audited churn figure for Indian OTT platforms, so we assumed a monthly churn of 6% for Platform X and tested 4% and 8% as well. We then looked at three scenarios for how much the recommender lowers churn: a conservative cut of 0.05 percentage points (churn falls from 6.00% to 5.95% a month), a base case of 0.15 percentage points and an optimistic case of 0.30 percentage points. We kept these deliberately small. For comparison, Netflix attributes more than US$1 billion a year in saved revenue to its recommender (Gomez-Uribe & Hunt, 2015). We do not assume anything close to that.
 
 The benefits start only after the six-month build. From then on, Platform X keeps slightly more subscribers each month, and the gap grows over time because the retained subscribers keep paying. We count subscription revenue only. Extra advertising revenue from more viewing would be an additional upside, and we leave it out.
 
@@ -154,7 +144,7 @@ Chart 1.1 sets the yearly cost of the recommender against the extra revenue in t
 
 *Source: Authors' calculation. The scale is logarithmic, so each step on the axis is ten times the previous one.*
 
-The point of this chart is simple. The recommender costs about ₹1.9 crore a year to run, whereas Platform X earns about ₹1,028 crore a year from subscriptions. The recommender pays for itself if it protects even a tiny share of that revenue.
+The recommender costs about ₹1.9 crore a year to run, whereas Platform X earns about ₹1,028 crore a year from subscriptions. The recommender pays for itself if it protects even a tiny share of that revenue.
 
 ## 1.8 Return on Investment Projection
 
@@ -181,11 +171,11 @@ Chart 1.2 shows how the cumulative net benefit builds up month by month. All thr
 
 *Source: Authors' calculation.*
 
-The return figures look high, and we want to be careful with them. They are high because the cost of a recommender is small next to the revenue it protects, not because we assumed a big effect. A more useful way to read the business case is to ask: how small can the effect be before the project loses money? We call this the break-even point.
+The return figures look high. The reason is that a recommender costs little next to the revenue it protects; the churn effects we assumed are small. A more useful way to read the business case is to ask how small the effect can be before the project loses money, which we call the break-even point.
 
-At 6% monthly churn, the project breaks even over three years if it lowers churn by just **0.025 percentage points**, that is, from 6.000% to 5.975% a month. The break-even point barely moves with the churn assumption: 0.022 points at 4% churn and 0.029 points at 8% churn. Likewise, the base-scenario return stays between 423% and 603% across the same churn range.
+At 6% monthly churn, the project breaks even over three years if it lowers churn by just 0.025 percentage points, that is, from 6.000% to 5.975% a month. The break-even point barely moves with the churn assumption: 0.022 points at 4% churn and 0.029 points at 8% churn. Likewise, the base-scenario return stays between 423% and 603% across the same churn range.
 
-All in all, the decision does not hinge on our assumptions being exactly right. It hinges on one question that only a live test can answer: do better recommendations reduce cancellations at all? Chapter 5 describes the A/B test that would settle it.
+The decision therefore depends less on the exact assumptions than on one question that only a live test can answer: do better recommendations reduce cancellations at all? Chapter 5 describes the A/B test that would settle it.
 
 ## 1.9 Risk Matrix
 
@@ -212,7 +202,7 @@ Every project of this kind carries risks beyond the numbers. We scored each risk
 
 *Source: Prepared by the authors.*
 
-Two risks sit in the red zone. R1 is the risk that the whole business case rests on, which is why we treat a live A/B test as a condition for rollout and not an optional extra. R2 is about trust and law. India's Digital Personal Data Protection Act, 2023 requires a lawful purpose and consent for processing personal data (Ministry of Law and Justice, 2023). A recommender runs on personal viewing history, so privacy has to be designed in from the start. Unsurprisingly, the cost overrun risk (R7) is the lowest: our measurements show that serving is cheap.
+Two risks sit in the red zone. The whole business case rests on R1, so we treat a live A/B test as a condition for rollout. R2 is about trust and law. India's Digital Personal Data Protection Act, 2023 requires a lawful purpose and consent for processing personal data (Ministry of Law and Justice, 2023). A recommender runs on personal viewing history, so privacy has to be designed in from the start. The cost overrun risk (R7) scores lowest, because our measurements show that serving is cheap.
 
 ## 1.10 Structure of the Report
 
